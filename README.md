@@ -8,15 +8,67 @@ Kosh is a full-stack personal finance app for India. It tracks spending, reads b
 
 ## Features
 
-| Area | What it does |
-| --- | --- |
-| **Dashboard** | Net, income, spent and savings rate for 1, 6 or 12 months, each compared with the period before. Cash-flow bars, spending by category and recent transactions. |
-| **Transactions** | Add, edit and delete; filter by type, category, dates and text; filters live in the URL so a view can be bookmarked; CSV export that is safe to open in Excel. |
-| **SMS import** | Paste bank, card and UPI alerts and Kosh pulls out amount, direction, date, merchant and account, suggests a category, and skips OTPs, reminders, failed and future payments. On Android, an SMS-forwarder app can post alerts to a private webhook so they are filed automatically. Re-imports never create duplicates. |
-| **Ask Kosh** | "What's left to spend this month?", "Can I afford ₹25,000?", "Where did I overspend?" Answers are worked out from your own transactions with the figures shown. It is rule-based, so no data leaves the server. |
-| **FIRE planner** | Your FIRE number, the monthly SIP that gets you there, a glide path from equity to debt, a year-by-year table and an example split across Indian instruments (index funds, PPF, EPF/debt). A Monte Carlo simulation of 1,000 market histories gives the SIP that works in 85% of them, not just on average. |
-| **Markets** | NIFTY 50, SENSEX, Bank NIFTY, NIFTY IT, India VIX and 12 large caps, with intraday to five-year charts, gainers and losers, and a personal watchlist. Display only: there is no trading. |
-| **Landing page** | A scroll-animated introduction ported from the approved design. |
+### Dashboard
+- Greeting by time of day, with net, income, spent and savings rate for the last **1, 6 or 12 months**.
+- Each figure is compared with the period before (+5.3% vs previous 6 months), and the savings rate with your 6-month average.
+- **Cash-flow chart:** income vs spending bars per week or month, with a tooltip for each period. The bars can be reached with the keyboard.
+- **Spending by category**, with share and amount; click a category to see its transactions.
+- **Recent transactions** and a **New transaction** button that opens a form without leaving the page.
+
+### Transactions
+- Add, edit and delete transactions (amount, type, category, date and note), with server-side checks for positive amounts and real dates.
+- Filter by type, category (including "uncategorised"), date range and free-text search across notes and category names.
+- Filters are kept in the URL, so a filtered view can be bookmarked or shared; the search box waits until you stop typing.
+- Totals in and out for the current filter, newest first, 50 at a time with **Show more**.
+- **CSV export** of the filtered list. Cells that start with `=`, `+`, `-` or `@` are escaped so they can't run as Excel formulas.
+- **Ctrl K / ⌘K search** from anywhere in the app.
+
+### Categories
+- Ten starter categories for every new account (Food, Rent, Travel, Shopping, Bills, Health, Entertainment, Salary, Investments, Other).
+- Add, rename and delete categories, with a transaction count for each. Names can't be repeated in any letter case.
+- Deleting a category keeps its transactions and marks them uncategorised.
+
+### Bank SMS import
+- **Paste** one or many bank, credit-card or UPI alerts (up to 200). Kosh finds the amount, debit or credit, date, merchant or UPI handle, account ending and reference number.
+- **Suggests a category** from the merchant (Swiggy → Food, Uber → Travel, salary → Salary, and so on).
+- **Skips what isn't a transaction:** OTPs, due-date reminders, payment requests, failed or declined payments, scheduled future debits and promotions. Each skipped message comes with the reason.
+- Ignores balance and credit-limit figures, so "Avl Bal Rs 48,210" is never taken as the amount.
+- **Review before saving:** edit the merchant, type or category for each row, or untick it, then import.
+- **No duplicates:** importing the same message twice saves it once.
+- **Automatic import on Android:** each user gets a private webhook link. An SMS-forwarder app can post bank alerts to it so they are filed as they arrive. The link can be rotated at any time.
+- Only the amount, date, merchant and a fingerprint are stored, never the full message.
+
+### Ask Kosh (assistant)
+- Ask in plain words: "Where did my money go this month?", "Where did I overspend?", "What's left to spend this month?", "How much did I save last month?", "Can I afford ₹25,000 next month?", or about one category or month ("How much on food in November?").
+- Each answer shows how many payments it read, a one-line answer, an explanation, a split bar and the key figures.
+- Rule-based and worked out from your own transactions on the server; nothing is sent to an outside AI service.
+
+### FIRE planner
+- **Inputs:** current age, retirement age, plan-until age, monthly spending, savings so far and take-home pay. Spending and pay are filled in from your real averages over complete months.
+- **Assumptions you can change:** inflation, equity and debt returns, equity share now and at retirement, return after retiring, and the yearly SIP step-up.
+- **FIRE number** in future rupees and in today's money, spending in your first retired year, and years to go.
+- **Two monthly SIPs:**
+  - an **average plan**, if markets paid the average every year;
+  - an **85%-confidence plan**, from a Monte Carlo simulation of 1,000 market histories with realistic swings.
+- How often each plan survives, and the age at which you could retire at your current savings rate.
+- **Chart** of your money over time, with the 8-in-10 range of simulated outcomes, the FIRE target and a retirement marker.
+- **Year-by-year table:** monthly SIP, equity/debt split, expected return, corpus and progress.
+- **Where the money could go:** an example split across Nifty 50, Nifty Next 50/flexi-cap and mid-cap index funds, PPF (within the ₹1.5 lakh yearly limit) and EPF/debt funds.
+- A "Before you start" checklist (emergency fund, insurance, paying off high-interest debt) and a plain explanation of why nobody can predict the market for 20 years.
+- Inputs are saved to your account.
+
+### Indian markets (display only)
+- NIFTY 50, SENSEX, NIFTY Bank, NIFTY IT and India VIX, each with its change.
+- Price chart for any index or stock over 1 day, 5 days, 1 month, 6 months, 1 year or 5 years, with yesterday's close marked on the 1-day view.
+- Top gainers and losers among 12 large caps (Reliance, TCS, HDFC Bank, Infosys, ICICI Bank and more).
+- **Watchlist:** add any NSE symbol (for example TATAMOTORS); it is checked before it is added.
+- Market open, closed or pre-open status in IST, and a refresh every minute while the market is open.
+- Prices are delayed, and there is no buying or selling.
+
+### Accounts, design and accessibility
+- Sign-up and login with JWT sessions that expire after 7 days. You return to the page you were on, and only same-site paths are followed.
+- Scroll-animated landing page and a glass-style app ported from the approved Kosh designs. Works on phones, tablets and desktops.
+- Charts have text descriptions for screen readers. Focus is visible and dialogs keep keyboard focus. Motion and transparency are reduced when your system asks for it.
 
 <p>
   <img src="docs/screenshots/fire-plan.jpg" width="49%" alt="FIRE planner" />
