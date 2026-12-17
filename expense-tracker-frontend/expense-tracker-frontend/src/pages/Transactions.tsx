@@ -1,259 +1,247 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import api from "../services/api";
-import Navbar from "../components/Navbar";
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import api, { errorMessage } from '../lib/api';
+import { inr } from '../lib/format';
+import type { Category, Transaction } from '../lib/types';
+import { DownloadIcon, PlusIcon } from '../components/Icons';
+import Modal from '../components/Modal';
+import TransactionForm from '../components/TransactionForm';
+import TxTable from '../components/TxTable';
 
-interface Transaction {
-  id: number;
-  amount: number;
-  type: "income" | "expense";
-  description: string;
-  date: string;
-  category_id?: number;
-  category_name?: string;
-}
-
-interface Category {
-  id: number;
-  name: string;
-}
+const FILTER_KEYS = ['search', 'type', 'category_id', 'start_date', 'end_date'] as const;
 
 export default function Transactions() {
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [params, setParams] = useSearchParams();
+  const [rows, setRows] = useState<Transaction[] | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [amount, setAmount] = useState("");
-  const [type, setType] = useState("expense");
-  const [category_id, setCategory_id] = useState("");
-  const [description, setDescription] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const [editing, setEditing] = useState<Transaction | 'new' | null>(null);
+  const [deleting, setDeleting] = useState<Transaction | null>(null);
+  const [search, setSearch] = useState(params.get('search') ?? '');
 
-  // Check auth and load data
+  const query = useMemo(() => {
+    const q = new URLSearchParams();
+    FILTER_KEYS.forEach((k) => params.get(k) && q.set(k, params.get(k)!));
+    return q.toString();
+  }, [params]);
+
+  const load = useCallback(async () => {
+    try {
+      const res = await api.get<Transaction[]>(`/transactions?${query}`);
+      setRows(res.data);
+      setError('');
+    } catch (err) {
+      setError(errorMessage(err));
+    }
+  }, [query]);
+
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      navigate("/");
-      return;
-    }
-    fetchTransactions();
-    fetchCategories();
-  }, [navigate]);
+    load();
+  }, [load]);
 
-  // Fetch transactions from backend
-  const fetchTransactions = async () => {
+  useEffect(() => {
+    api.get<Category[]>('/categories').then((r) => setCategories(r.data)).catch(() => {});
+  }, []);
+
+  // Debounce typing into the search box before updating the URL.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if ((params.get('search') ?? '') !== search) setFilter('search', search);
+    }, 300);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search]);
+
+  const setFilter = (key: string, value: string) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true });
+  };
+
+  const exportCsv = async () => {
     try {
-      const res = await api.get("/transactions");
-      setTransactions(res.data || []);
-    } catch (err: any) {
-      setError("Failed to fetch transactions");
-      console.error(err);
+      const res = await api.get(`/transactions/export.csv?${query}`, { responseType: 'blob' });
+      const url = URL.createObjectURL(res.data as Blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'kosh-transactions.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(errorMessage(err));
     }
   };
 
-  // Fetch categories from backend
-  const fetchCategories = async () => {
+  const confirmDelete = async () => {
+    if (!deleting) return;
     try {
-      const res = await api.get("/categories");
-      setCategories(res.data || []);
-    } catch (err: any) {
-      console.error("Failed to fetch categories:", err);
+      await api.delete(`/transactions/${deleting.id}`);
+      setRows((r) => r?.filter((t) => t.id !== deleting.id) ?? null);
+      setDeleting(null);
+    } catch (err) {
+      setError(errorMessage(err));
+      setDeleting(null);
     }
   };
 
-  // Add transaction
-  const addTransaction = async () => {
-    if (!amount || !type || !description) {
-      setError("Please fill all fields");
-      return;
-    }
+  const totals = useMemo(() => {
+    const income = rows?.filter((r) => r.type === 'income').reduce((a, r) => a + r.amount, 0) ?? 0;
+    const expense = rows?.filter((r) => r.type === 'expense').reduce((a, r) => a + r.amount, 0) ?? 0;
+    return { income, expense };
+  }, [rows]);
 
-    setLoading(true);
-    setError("");
-
-    try {
-      const newTransaction = {
-        amount: parseFloat(amount),
-        type,
-        description,
-        date: new Date().toISOString().split("T")[0],
-        category_id: category_id ? parseInt(category_id) : null,
-      };
-
-      const res = await api.post("/transactions", newTransaction);
-      setTransactions([res.data, ...transactions]);
-      setAmount("");
-      setDescription("");
-      setCategory_id("");
-      setType("expense");
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to add transaction");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Delete transaction
-  const deleteTransaction = async (id: number) => {
-    if (!window.confirm("Are you sure?")) return;
-
-    try {
-      await api.delete(`/transactions/${id}`);
-      setTransactions(transactions.filter((t) => t.id !== id));
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to delete transaction");
-    }
-  };
+  const filtered = query !== '';
 
   return (
-    <>
-      <Navbar />
-
-      <div style={{ padding: "30px" }}>
-        <h2 style={{ marginBottom: "20px" }}>Transactions</h2>
-
-        {error && (
-          <div
-            style={{
-              padding: "12px",
-              marginBottom: "15px",
-              backgroundColor: "#d63031",
-              borderRadius: "8px",
-              color: "white",
-            }}
-          >
-            {error}
-          </div>
-        )}
-
-        {/* Form */}
-        <div
-          style={{
-            marginBottom: "25px",
-            background: "#2f3247",
-            padding: "20px",
-            borderRadius: "12px",
-            boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
-            display: "flex",
-            gap: "10px",
-            flexWrap: "wrap",
-          }}
-        >
-          <input
-            type="number"
-            placeholder="Amount"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
-
-          <select value={type} onChange={(e) => setType(e.target.value)}>
-            <option value="expense">Expense</option>
-            <option value="income">Income</option>
-          </select>
-
-          <input
-            type="text"
-            placeholder="Description"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
-
-          <select value={category_id} onChange={(e) => setCategory_id(e.target.value)}>
-            <option value="">Select Category</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>
-                {cat.name}
-              </option>
-            ))}
-          </select>
-
-          <button onClick={addTransaction} disabled={loading}>
-            {loading ? "Adding..." : "Add"}
+    <main className="k-main" id="main">
+      <div className="k-head">
+        <div>
+          <p className="k-eyebrow">Money in and out</p>
+          <h1 className="k-h1">
+            All <span className="k-it">transactions</span>
+          </h1>
+        </div>
+        <div className="k-glass k-rf k-cap k-toolbar">
+          <button type="button" className="k-btn k-btn-ghost k-press" onClick={exportCsv}>
+            <DownloadIcon /> Export CSV
+          </button>
+          <button type="button" className="k-btn k-btn-primary k-press" onClick={() => setEditing('new')}>
+            <PlusIcon /> New transaction
           </button>
         </div>
-
-        {/* Create Category Button */}
-        <div style={{ marginBottom: "20px" }}>
-          <button
-            onClick={() => {
-              const newCat = prompt("Enter category name:");
-              if (newCat) {
-                api
-                  .post("/categories", { name: newCat })
-                  .then((res) => {
-                    setCategories([...categories, res.data]);
-                  })
-                  .catch((err) =>
-                    setError(err.response?.data?.message || "Failed to create category")
-                  );
-              }
-            }}
-            style={{
-              backgroundColor: "#00b894",
-              padding: "10px 15px",
-              border: "none",
-              borderRadius: "6px",
-              color: "white",
-              cursor: "pointer",
-            }}
-          >
-            + New Category
-          </button>
-        </div>
-
-        {/* Table */}
-        <table
-          style={{
-            width: "100%",
-            borderCollapse: "collapse",
-            background: "#2f3247",
-            borderRadius: "12px",
-            overflow: "hidden",
-            boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
-          }}
-        >
-          <thead style={{ backgroundColor: "#3a3f5c" }}>
-            <tr>
-              <th style={{ padding: "12px" }}>Amount</th>
-              <th>Type</th>
-              <th>Category</th>
-              <th>Description</th>
-              <th>Date</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {transactions.length === 0 ? (
-              <tr>
-                <td colSpan={6} style={{ padding: "20px", textAlign: "center", color: "#aaa" }}>
-                  No transactions yet
-                </td>
-              </tr>
-            ) : (
-              transactions.map((t) => (
-                <tr key={t.id} style={{ textAlign: "center" }}>
-                  <td style={{ padding: "12px" }}>₹{t.amount}</td>
-                  <td style={{ color: t.type === "income" ? "#55efc4" : "#ff7675" }}>
-                    {t.type}
-                  </td>
-                  <td>{t.category_name || "Uncategorized"}</td>
-                  <td>{t.description}</td>
-                  <td>{t.date}</td>
-                  <td>
-                    <button
-                      onClick={() => deleteTransaction(t.id)}
-                      style={{ backgroundColor: "#d63031" }}
-                    >
-                      Delete
-                    </button>
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
       </div>
+
+      <section className="k-mat k-card" aria-label="Filters">
+        <div className="k-grid-form">
+          <label className="k-field" style={{ gridColumn: 'span 2' }}>
+            <span>Search</span>
+            <input className="k-input" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Merchant, note or category" />
+          </label>
+          <label className="k-field">
+            <span>Type</span>
+            <select className="k-input" value={params.get('type') ?? ''} onChange={(e) => setFilter('type', e.target.value)}>
+              <option value="">All</option>
+              <option value="expense">Money out</option>
+              <option value="income">Money in</option>
+            </select>
+          </label>
+          <label className="k-field">
+            <span>Category</span>
+            <select className="k-input" value={params.get('category_id') ?? ''} onChange={(e) => setFilter('category_id', e.target.value)}>
+              <option value="">All</option>
+              <option value="none">Uncategorised</option>
+              {categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="k-field">
+            <span>From</span>
+            <input className="k-input" type="date" value={params.get('start_date') ?? ''} onChange={(e) => setFilter('start_date', e.target.value)} />
+          </label>
+          <label className="k-field">
+            <span>To</span>
+            <input className="k-input" type="date" value={params.get('end_date') ?? ''} onChange={(e) => setFilter('end_date', e.target.value)} />
+          </label>
+        </div>
+        {filtered && (
+          <button
+            type="button"
+            className="k-link-btn"
+            style={{ marginTop: 12 }}
+            onClick={() => {
+              setSearch('');
+              setParams(new URLSearchParams(), { replace: true });
+            }}
+          >
+            Clear filters
+          </button>
+        )}
+      </section>
+
+      {error && (
+        <p className="k-alert k-alert-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      <section className="k-mat" aria-label="Transactions" style={{ overflow: 'hidden' }}>
+        <div className="k-card-head" style={{ padding: '18px 24px 0', marginBottom: 10 }}>
+          <p style={{ margin: 0, color: '#52524d', fontSize: 13 }} aria-live="polite">
+            {rows ? `${rows.length} transaction${rows.length === 1 ? '' : 's'}${filtered ? ' match' : ''}` : 'Loading…'}
+          </p>
+          {rows && rows.length > 0 && (
+            <p style={{ margin: 0, fontSize: 13 }}>
+              <span className="k-good">In {inr(totals.income)}</span>
+              <span style={{ margin: '0 8px', color: '#a1a19b' }}>·</span>
+              <span>Out {inr(totals.expense)}</span>
+            </p>
+          )}
+        </div>
+        {rows && rows.length === 0 ? (
+          <div className="k-empty">
+            <strong>{filtered ? 'Nothing matches those filters.' : 'No transactions yet.'}</strong>
+            {filtered ? 'Try a wider date range or clear the filters.' : 'Add one, or import your bank SMS.'}
+          </div>
+        ) : (
+          rows && <PagedTable key={query} rows={rows} onEdit={setEditing} onDelete={setDeleting} />
+        )}
+      </section>
+
+      {editing && (
+        <Modal title={editing === 'new' ? 'New transaction' : 'Edit transaction'} onClose={() => setEditing(null)}>
+          <TransactionForm
+            categories={categories}
+            initial={editing === 'new' ? undefined : editing}
+            onCancel={() => setEditing(null)}
+            onSaved={() => {
+              setEditing(null);
+              load();
+            }}
+          />
+        </Modal>
+      )}
+
+      {deleting && (
+        <Modal title="Delete transaction?" onClose={() => setDeleting(null)}>
+          <p style={{ marginTop: 0, lineHeight: 1.55 }}>
+            {deleting.description || 'This transaction'} for {inr(deleting.amount)} will be removed. This cannot be undone.
+          </p>
+          <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+            <button type="button" className="k-btn k-btn-ghost k-press" onClick={() => setDeleting(null)}>
+              Keep it
+            </button>
+            <button type="button" className="k-btn k-btn-danger k-press" onClick={confirmDelete}>
+              Delete
+            </button>
+          </div>
+        </Modal>
+      )}
+    </main>
+  );
+}
+
+const PAGE = 50;
+
+/** Shows the newest rows first and more on request. Remounts (and resets) when the filters change. */
+function PagedTable({ rows, onEdit, onDelete }: { rows: Transaction[]; onEdit: (t: Transaction) => void; onDelete: (t: Transaction) => void }) {
+  const [shown, setShown] = useState(PAGE);
+  return (
+    <>
+      <TxTable rows={rows.slice(0, shown)} onEdit={onEdit} onDelete={onDelete} />
+      {rows.length > shown && (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '14px 24px 18px', fontSize: 13, color: '#52524d' }}>
+          <span>
+            Showing {shown} of {rows.length}
+          </span>
+          <button type="button" className="k-btn k-btn-ghost" onClick={() => setShown((n) => n + PAGE)}>
+            Show {Math.min(PAGE, rows.length - shown)} more
+          </button>
+        </div>
+      )}
     </>
   );
 }

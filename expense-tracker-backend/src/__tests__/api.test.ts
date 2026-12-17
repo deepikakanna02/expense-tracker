@@ -177,6 +177,17 @@ describe('fire profile', () => {
     expect(read.body.data.inputs.retirementAge).toBe(45);
     expect(read.body.data.averages).toHaveProperty('expense');
   });
+
+  it('averages complete months only, so a new user is not planned on a few days of spending', async () => {
+    const t = await signup('fresh@example.com');
+    const now = new Date();
+    const post = (amount: number, date: string) => api.post('/api/transactions').set(auth(t)).send({ type: 'expense', amount, date, description: 'x' });
+    await post(500, isoDate(new Date(now.getFullYear(), now.getMonth(), 1)));
+    expect((await api.get('/api/fire').set(auth(t))).body.data.averages.monthsCounted).toBe(0);
+    await post(30000, isoDate(new Date(now.getFullYear(), now.getMonth() - 1, 10)));
+    const avg = (await api.get('/api/fire').set(auth(t))).body.data.averages;
+    expect(avg).toMatchObject({ monthsCounted: 1, expense: 30000 });
+  });
 });
 
 describe('assistant and misc', () => {
