@@ -1,298 +1,172 @@
-# 💰 Expense Tracker - Full Stack Application
+# Kosh: every rupee, explained
 
-A modern full-stack expense tracking application built with **React**, **Node.js**, **Express**, and **SQLite**.
+Kosh is a full-stack personal finance app for India. It tracks spending, reads bank SMS alerts so you don't have to type them in, answers questions about your money in plain words, and builds a year-by-year plan to reach financial independence (FIRE).
 
-![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen)
-![Frontend](https://img.shields.io/badge/Frontend-React%2019-blue)
-![Backend](https://img.shields.io/badge/Backend-Node.js%20Express-green)
-![Database](https://img.shields.io/badge/Database-SQLite-lightblue)
+[![CI](https://github.com/deepikakanna02/expense-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/deepikakanna02/expense-tracker/actions/workflows/ci.yml)
 
----
+![Dashboard](docs/screenshots/dashboard.jpg)
 
-## 🎯 Features
-
-✅ **User Authentication** - Register and login with JWT tokens  
-✅ **Transaction Management** - Create, read, update, delete transactions  
-✅ **Smart Categories** - Organize expenses by categories  
-✅ **Real-time Dashboard** - View income, expense, and balance at a glance  
-✅ **Data Persistence** - All data saved securely in SQLite database  
-✅ **Responsive Design** - Works on desktop and mobile devices  
-
----
-
-## 🚀 Quick Start (2 Minutes)
-
-### Prerequisites
-- Node.js v20+
-- npm
-
-### 1️⃣ Backend Setup
-```bash
-cd expense-tracker-backend
-npm run dev
-# Server runs on: http://localhost:3000
-```
-
-### 2️⃣ Frontend Setup (New Terminal)
-```bash
-cd expense-tracker-frontend/expense-tracker-frontend
-npm run dev
-# App runs on: http://localhost:5173
-```
-
-### 3️⃣ Open Browser
-Visit **http://localhost:5173** and start using the app!
-
----
-
-## 📊 Project Structure
-
-```
-Expense Tracker/
-│
-├── 📁 expense-tracker-backend/
-│   ├── src/
-│   │   ├── controllers/     (Business logic)
-│   │   ├── routes/          (API endpoints)
-│   │   ├── middleware/      (JWT auth)
-│   │   ├── config/          (Database config)
-│   │   ├── app.ts
-│   │   └── server.ts
-│   ├── sql/
-│   │   └── schema.sql       (Database schema)
-│   ├── package.json
-│   └── tsconfig.json
-│
-├── 📁 expense-tracker-frontend/expense-tracker-frontend/
-│   ├── src/
-│   │   ├── pages/           (React pages)
-│   │   ├── components/      (React components)
-│   │   ├── services/        (API client)
-│   │   ├── App.tsx
-│   │   └── main.tsx
-│   ├── .env.local           (Config)
-│   ├── package.json
-│   └── vite.config.ts
-│
-├── 📄 QUICK_START.md        (⭐ Read this first!)
-├── 📄 INTEGRATION_GUIDE.md  (Technical details)
-├── 📄 PROJECT_SUMMARY.md    (Complete overview)
-└── 📄 README.md             (This file)
-```
-
----
-
-## 📖 Documentation
-
-| Document | Purpose |
-|----------|---------|
-| **QUICK_START.md** | Step-by-step setup and testing |
-| **INTEGRATION_GUIDE.md** | Technical integration details & debugging |
-| **PROJECT_SUMMARY.md** | Complete project overview & architecture |
-
-👉 **Start here:** [QUICK_START.md](./QUICK_START.md)
-
----
-
-## 🔐 Authentication Flow
-
-1. **Register** → Create account with email & password
-2. **Login** → Receive JWT token
-3. **Token Storage** → Saved in browser localStorage
-4. **Protected Requests** → Token automatically sent with every API call
-5. **Session Management** → Auto-logout on token expiry
-
----
-
-## 💾 API Endpoints
-
-### Authentication
-- `POST /api/auth/register` - Create account
-- `POST /api/auth/login` - Login
-
-### Transactions
-- `GET /api/transactions` - List transactions
-- `POST /api/transactions` - Create transaction
-- `PUT /api/transactions/:id` - Update transaction
-- `DELETE /api/transactions/:id` - Delete transaction
-
-### Categories
-- `GET /api/categories` - List categories
-- `POST /api/categories` - Create category
+## Features
 
 ### Dashboard
-- `GET /api/dashboard` - Dashboard data (income, expense, balance)
+- Greeting by time of day, with net, income, spent and savings rate for the last **1, 6 or 12 months**.
+- Each figure is compared with the period before (+5.3% vs previous 6 months), and the savings rate with your 6-month average.
+- **Cash-flow chart:** income vs spending bars per week or month, with a tooltip for each period. The bars can be reached with the keyboard.
+- **Spending by category**, with share and amount; click a category to see its transactions.
+- **Recent transactions** and a **New transaction** button that opens a form without leaving the page.
 
----
+### Transactions
+- Add, edit and delete transactions (amount, type, category, date and note), with server-side checks for positive amounts and real dates.
+- Filter by type, category (including "uncategorised"), date range and free-text search across notes and category names.
+- Filters are kept in the URL, so a filtered view can be bookmarked or shared; the search box waits until you stop typing.
+- Totals in and out for the current filter, newest first, 50 at a time with **Show more**.
+- **CSV export** of the filtered list. Cells that start with `=`, `+`, `-` or `@` are escaped so they can't run as Excel formulas.
+- **Ctrl K / ⌘K search** from anywhere in the app.
 
-## 🛠️ Tech Stack
+### Categories
+- Ten starter categories for every new account (Food, Rent, Travel, Shopping, Bills, Health, Entertainment, Salary, Investments, Other).
+- Add, rename and delete categories, with a transaction count for each. Names can't be repeated in any letter case.
+- Deleting a category keeps its transactions and marks them uncategorised.
 
-### Backend
-- **Runtime**: Node.js
-- **Framework**: Express.js
-- **Language**: TypeScript
-- **Database**: SQLite
-- **Authentication**: JWT + Bcrypt
-- **Validation**: Input validation with custom middleware
+### Bank SMS import
+- **Paste** one or many bank, credit-card or UPI alerts (up to 200). Kosh finds the amount, debit or credit, date, merchant or UPI handle, account ending and reference number.
+- **Suggests a category** from the merchant (Swiggy → Food, Uber → Travel, salary → Salary, and so on).
+- **Skips what isn't a transaction:** OTPs, due-date reminders, payment requests, failed or declined payments, scheduled future debits and promotions. Each skipped message comes with the reason.
+- Ignores balance and credit-limit figures, so "Avl Bal Rs 48,210" is never taken as the amount.
+- **Review before saving:** edit the merchant, type or category for each row, or untick it, then import.
+- **No duplicates:** importing the same message twice saves it once.
+- **Automatic import on Android:** each user gets a private webhook link. An SMS-forwarder app can post bank alerts to it so they are filed as they arrive. The link can be rotated at any time.
+- Only the amount, date, merchant and a fingerprint are stored, never the full message.
 
-### Frontend
-- **Library**: React 19
-- **Build Tool**: Vite
-- **Language**: TypeScript
-- **Routing**: React Router
-- **HTTP Client**: Axios
-- **Styling**: Inline CSS + CSS modules
+### Ask Kosh (assistant)
+- Ask in plain words: "Where did my money go this month?", "Where did I overspend?", "What's left to spend this month?", "How much did I save last month?", "Can I afford ₹25,000 next month?", or about one category or month ("How much on food in November?").
+- Each answer shows how many payments it read, a one-line answer, an explanation, a split bar and the key figures.
+- Rule-based and worked out from your own transactions on the server; nothing is sent to an outside AI service.
 
----
+### FIRE planner
+- **Inputs:** current age, retirement age, plan-until age, monthly spending, savings so far and take-home pay. Spending and pay are filled in from your real averages over complete months.
+- **Assumptions you can change:** inflation, equity and debt returns, equity share now and at retirement, return after retiring, and the yearly SIP step-up.
+- **FIRE number** in future rupees and in today's money, spending in your first retired year, and years to go.
+- **Two monthly SIPs:**
+  - an **average plan**, if markets paid the average every year;
+  - an **85%-confidence plan**, from a Monte Carlo simulation of 1,000 market histories with realistic swings.
+- How often each plan survives, and the age at which you could retire at your current savings rate.
+- **Chart** of your money over time, with the 8-in-10 range of simulated outcomes, the FIRE target and a retirement marker.
+- **Year-by-year table:** monthly SIP, equity/debt split, expected return, corpus and progress.
+- **Where the money could go:** an example split across Nifty 50, Nifty Next 50/flexi-cap and mid-cap index funds, PPF (within the ₹1.5 lakh yearly limit) and EPF/debt funds.
+- A "Before you start" checklist (emergency fund, insurance, paying off high-interest debt) and a plain explanation of why nobody can predict the market for 20 years.
+- Inputs are saved to your account.
 
-## 🧪 Testing the Application
+### Indian markets (display only)
+- NIFTY 50, SENSEX, NIFTY Bank, NIFTY IT and India VIX, each with its change.
+- Price chart for any index or stock over 1 day, 5 days, 1 month, 6 months, 1 year or 5 years, with yesterday's close marked on the 1-day view.
+- Top gainers and losers among 12 large caps (Reliance, TCS, HDFC Bank, Infosys, ICICI Bank and more).
+- **Watchlist:** add any NSE symbol (for example TATAMOTORS); it is checked before it is added.
+- Market open, closed or pre-open status in IST, and a refresh every minute while the market is open.
+- Prices are delayed, and there is no buying or selling.
 
-### Test Users
+### Accounts, design and accessibility
+- Sign-up and login with JWT sessions that expire after 7 days. You return to the page you were on, and only same-site paths are followed.
+- Scroll-animated landing page and a glass-style app ported from the approved Kosh designs. Works on phones, tablets and desktops.
+- Charts have text descriptions for screen readers. Focus is visible and dialogs keep keyboard focus. Motion and transparency are reduced when your system asks for it.
+
+<p>
+  <img src="docs/screenshots/fire-plan.jpg" width="49%" alt="FIRE planner" />
+  <img src="docs/screenshots/sms-import.jpg" width="49%" alt="SMS import review" />
+</p>
+
+## Tech stack
+
+- **Frontend:** React 19, TypeScript, Vite, React Router 7, axios. Charts are hand-written SVG with hover tooltips (the cash-flow bars also take keyboard focus) and `role="img"` labels; there is no chart library.
+- **Backend:** Node 20+, Express 5, TypeScript, SQLite, JWT auth (7-day expiry), bcrypt.
+- **Testing:** Vitest and Supertest. There are 53 backend tests: API regressions, SMS parser, assistant and market service. There are 28 frontend tests: FIRE maths and formatting.
+- **CI:** GitHub Actions runs typecheck, lint, tests and production builds for both apps on every push and pull request.
+
+## Architecture
+
 ```
-Email: test@example.com
-Password: password123
+expense-tracker-frontend/expense-tracker-frontend   React app (Vite)
+  src/pages            Dashboard, Transactions, Categories, FirePlanner, Markets, SmsImport, intro/
+  src/components       AppShell, charts, Ask Kosh, modal, forms
+  src/lib              api client, auth context, formatting, fire.ts (planner maths + Monte Carlo)
+
+expense-tracker-backend                             Express API
+  src/routes           auth, transactions, categories, dashboard, market, fire, sms, assistant
+  src/controllers      request validation and responses ({ success, data } / { success, error })
+  src/services         smsParser, assistant, market (Yahoo Finance + cache), periods
+  src/config           SQLite connection, schema and in-place migrations
+  src/__tests__        Vitest + Supertest against an in-memory database
 ```
 
-### Test Workflow
-1. Register a new account
-2. Login with your credentials
-3. Create a few categories (Groceries, Transport, etc.)
-4. Add some income transactions
-5. Add some expense transactions
-6. View dashboard to see summary
-7. Check balance calculations
-8. Delete a transaction and verify update
+## Run it locally
 
-🎯 See [QUICK_START.md](./QUICK_START.md) for detailed testing checklist
+You need Node 20 or newer.
 
----
-
-## 🐛 Troubleshooting
-
-### Backend Not Running?
 ```bash
-# Check if port 3000 is available
-netstat -ano | findstr :3000
+# API on http://localhost:3000
+cd expense-tracker-backend
+cp .env.example .env          # then set JWT_SECRET to a long random string
+npm install
+npm run dev
 
-# If port is in use, either:
-# 1. Stop the process using port 3000
-# 2. Or run backend on different port (modify code)
+# Web app on http://localhost:5173
+cd expense-tracker-frontend/expense-tracker-frontend
+cp .env.example .env          # VITE_API_URL=http://localhost:3000/api
+npm install
+npm run dev
 ```
 
-### Frontend Can't Connect to Backend?
-```javascript
-// Open browser console and check:
-localStorage.getItem("token");  // Should show JWT after login
+The database file is created and migrated on first start. Existing databases from earlier versions are upgraded in place.
 
-// Check Network tab in DevTools:
-// Should see requests to http://localhost:3000/api/...
-```
+| Command | Backend | Frontend |
+| --- | --- | --- |
+| Tests | `npm test` | `npm test` |
+| Typecheck | `npm run typecheck` | `npm run typecheck` |
+| Lint | | `npm run lint` |
+| Production build | `npm run build && npm start` | `npm run build` (static files in `dist/`) |
 
-### Database Issues?
-```bash
-# Backend will create database automatically on first run
-# If issues persist, delete expense_tracker.db and restart backend
-rm expense_tracker-backend/expense_tracker.db
-```
+### Environment variables (backend)
 
-🔍 More help: [INTEGRATION_GUIDE.md](./INTEGRATION_GUIDE.md#troubleshooting)
+| Name | Purpose |
+| --- | --- |
+| `PORT` | API port, default 3000 |
+| `DATABASE_URL` | SQLite file path, default `expense_tracker.db` |
+| `JWT_SECRET` | Required. The server refuses to start without it. |
+| `CORS_ORIGINS` | Comma-separated list of allowed web origins |
 
----
+## API
 
-## 🎓 Learning Points (For College)
+All endpoints except auth, health and the SMS webhook need `Authorization: Bearer <token>`. Responses are `{ "success": true, "data": ... }` or `{ "success": false, "error": "..." }`.
 
-This project demonstrates:
-- ✅ Full-stack web development
-- ✅ RESTful API design
-- ✅ JWT authentication
-- ✅ Database design with relationships
-- ✅ SQL concepts (JOINs, GROUP BY, aggregation)
-- ✅ React component architecture
-- ✅ TypeScript for type safety
-- ✅ Request/response interceptors
-- ✅ Error handling
-- ✅ Responsive UI design
+| Method and path | Description |
+| --- | --- |
+| `POST /api/auth/register`, `POST /api/auth/login` | Returns `{ token, user }`. Rate-limited. |
+| `GET /api/auth/me`, `PATCH /api/auth/me` | Current user; update name |
+| `GET/POST /api/transactions`, `PUT/DELETE /api/transactions/:id` | Filters: `type`, `category_id` (or `none`), `start_date`, `end_date`, `search`, `limit` |
+| `GET /api/transactions/summary`, `GET /api/transactions/export.csv` | Totals; CSV download with the same filters |
+| `GET/POST /api/categories`, `PUT/DELETE /api/categories/:id` | Deleting a category un-categorises its transactions |
+| `GET /api/dashboard?months=1\|6\|12` | Period totals, comparison, cash flow, categories, recent items, monthly averages |
+| `POST /api/sms/parse`, `POST /api/sms/import` | Preview parsed messages, then import the ones you keep |
+| `GET /api/sms/token`, `POST /api/sms/token/rotate` | Private webhook link for an SMS forwarder |
+| `POST /api/sms/webhook/:token` | Public; JSON `{ "text": "..." }` or plain text |
+| `GET/PUT /api/fire` | Saved FIRE inputs and your average monthly income and spending |
+| `POST /api/assistant/ask`, `GET /api/assistant/suggestions` | Plain-language questions about your money |
+| `GET /api/market/overview`, `/chart/:symbol?range=1d\|5d\|1mo\|6mo\|1y\|5y`, `/quotes?symbols=` | Delayed Indian market data |
 
----
+## Security and privacy
 
-## 🚢 Deployment Checklist
+- Passwords hashed with bcrypt; JWTs expire after 7 days; the server will not start without a secret.
+- Every query is scoped to the signed-in user, including category ownership on transactions.
+- Inputs are validated on the server: positive amounts, real calendar dates and length limits.
+- Login and register are rate-limited; JSON bodies are capped at 100 KB.
+- CSV export neutralises spreadsheet formulas.
+- SMS import stores the amount, date, merchant and a hash for de-duplication, not the message text. Webhook links are random, revocable tokens.
+- After login, redirects only follow same-site paths.
 
-- [ ] Configure environment variables
-- [ ] Setup production database
-- [ ] Configure CORS for production domain
-- [ ] Add rate limiting
-- [ ] Setup HTTPS
-- [ ] Add logging & monitoring
-- [ ] Setup CI/CD pipeline
-- [ ] Configure backups
-- [ ] Performance testing
-- [ ] Security audit
+## Notes and limits
 
----
+- **Market data** comes from Yahoo Finance's public chart endpoint. It is delayed and for information only. Real-time NSE/BSE data needs an exchange licence. Kosh is not a SEBI-registered adviser and nothing in it is investment advice.
+- **SMS on iPhone:** iOS does not let any app read SMS, so iPhone users paste messages in. A native Android app could read SMS directly, but Google Play restricts that permission to default SMS apps.
+- **FIRE maths** uses long-run average returns, which are assumptions and not predictions. That is why the planner also shows an 85%-confidence plan from the Monte Carlo simulation.
 
-## 📝 License
-
-This project is open source and available for educational purposes.
-
----
-
-## 🤝 Contributing
-
-Feel free to fork, modify, and improve this project!
-
-### Development Guidelines
-1. Don't break existing APIs
-2. Maintain TypeScript types
-3. Add error handling
-4. Document changes
-5. Test before committing
-
----
-
-## 📞 Need Help?
-
-1. **Read Documentation** → Check [QUICK_START.md](./QUICK_START.md)
-2. **Check Debugging Tips** → See [INTEGRATION_GUIDE.md](./INTEGRATION_GUIDE.md#-debugging-tips)
-3. **Review Code Comments** → Look at source files
-4. **Browser Console** → Check for JavaScript errors
-5. **Backend Logs** → Check terminal running backend
-
----
-
-## ✨ What's Next?
-
-After testing the application, you can:
-- Add more features (budgets, recurring expenses, etc.)
-- Improve UI with component library
-- Add data visualization (charts, graphs)
-- Setup automated testing
-- Deploy to cloud (Heroku, Vercel, etc.)
-
----
-
-## 📅 Project Timeline
-
-- **Backend Implementation** - April 6, 2026
-- **Frontend Implementation** - Started earlier
-- **Integration** - April 7, 2026
-- **Testing & Documentation** - April 7, 2026
-- **Status** - ✅ Production Ready
-
----
-
-## 🎯 Quick Links
-
-- 📖 [Quick Start Guide](./QUICK_START.md)
-- 🔧 [Integration Guide](./INTEGRATION_GUIDE.md)
-- 📋 [Project Summary](./PROJECT_SUMMARY.md)
-- 💻 [Backend Files](./expense-tracker-backend/src/)
-- 🎨 [Frontend Files](./expense-tracker-frontend/expense-tracker-frontend/src/)
-
----
-
-**Last Updated:** April 7, 2026  
-**Status:** ✅ **Production Ready - Ready for Deployment**
-
----
-
-**Happy Expense Tracking! 🎉**
+Design references are in [`docs/design`](docs/design). Earlier project notes are in [`docs/archive`](docs/archive).

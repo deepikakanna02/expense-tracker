@@ -1,16 +1,23 @@
 import { Router } from 'express';
-import { getTransactions, createTransaction, updateTransaction, deleteTransaction, getTransactionSummary } from '../controllers/transactionController';
+import {
+  getTransactions,
+  createTransaction,
+  updateTransaction,
+  deleteTransaction,
+  getTransactionSummary,
+  exportTransactions,
+} from '../controllers/transactionController';
 import { authenticate } from '../middleware/authMiddleware';
 
 const router = Router();
+router.use(authenticate);
 
-// Place specific routes before dynamic ones
-router.get('/summary', authenticate, getTransactionSummary);
-
-// Dynamic routes
-router.get('/', authenticate, getTransactions);
-router.post('/', authenticate, createTransaction);
-router.put('/:id', authenticate, updateTransaction);
-router.delete('/:id', authenticate, deleteTransaction);
+// Specific routes before dynamic ones.
+router.get('/summary', getTransactionSummary);
+router.get('/export.csv', exportTransactions);
+router.get('/', getTransactions);
+router.post('/', createTransaction);
+router.put('/:id', updateTransaction);
+router.delete('/:id', deleteTransaction);
 
 export default router;
