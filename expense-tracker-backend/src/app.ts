@@ -9,6 +9,13 @@ import { errorHandler, notFound } from './middleware/errorHandler';
 
 const app = express();
 
+// Behind a hosting proxy (Render, Heroku, Nginx) set TRUST_PROXY to the number of proxy hops,
+// so rate limiting sees each visitor's real IP instead of the proxy's.
+if (process.env.TRUST_PROXY) {
+  const hops = Number(process.env.TRUST_PROXY);
+  app.set('trust proxy', Number.isInteger(hops) ? hops : process.env.TRUST_PROXY);
+}
+
 const origins = (process.env.CORS_ORIGINS ?? '').split(',').map((o) => o.trim()).filter(Boolean);
 app.use(cors(origins.length ? { origin: origins } : undefined));
 app.use(express.json({ limit: '100kb' }));
