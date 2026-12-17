@@ -4,6 +4,8 @@ Kosh is a full-stack personal finance app for India. It tracks spending, reads b
 
 [![CI](https://github.com/deepikakanna02/expense-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/deepikakanna02/expense-tracker/actions/workflows/ci.yml)
 
+**Live demo: [kosh-finance-nine.vercel.app](https://kosh-finance-nine.vercel.app)** (sign up with any email; the API is at [kosh-api-qo8p.onrender.com](https://kosh-api-qo8p.onrender.com/api/health))
+
 ![Dashboard](docs/screenshots/dashboard.jpg)
 
 ## Features
@@ -164,6 +166,8 @@ All endpoints except auth, health and the SMS webhook need `Authorization: Beare
 - After login, redirects only follow same-site paths.
 
 ## Notes and limits
+
+- **Hosting:** the frontend is on Vercel and the API on Render's free plan. The API sleeps after 15 minutes without traffic, so the first request after that can take about a minute. The free plan has no persistent disk, so the SQLite demo database resets whenever the API redeploys or restarts. For real use, attach a Render disk (paid plan) or move to Postgres.
 
 - **Market data** comes from Yahoo Finance's public chart endpoint. It is delayed and for information only. Real-time NSE/BSE data needs an exchange licence. Kosh is not a SEBI-registered adviser and nothing in it is investment advice.
 - **SMS on iPhone:** iOS does not let any app read SMS, so iPhone users paste messages in. A native Android app could read SMS directly, but Google Play restricts that permission to default SMS apps.
