@@ -26,15 +26,20 @@ const withRate = (s: Sums) => ({
 });
 
 /** Average monthly income and spending over the last 6 months that have any transactions. */
+/**
+ * Average monthly income and spending over the last six complete months. The current month is left out
+ * because a half-finished month drags both averages down (and a brand-new user has nothing else).
+ */
 export const monthlyAverages = async (userId: number, now = new Date()) => {
-  const start = isoDate(new Date(now.getFullYear(), now.getMonth() - 5, 1));
+  const start = isoDate(new Date(now.getFullYear(), now.getMonth() - 6, 1));
+  const end = isoDate(new Date(now.getFullYear(), now.getMonth(), 0));
   const rows = await all<{ month: string; income: number; expense: number }>(
     `SELECT substr(date, 1, 7) AS month,
             SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) AS income,
             SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) AS expense
        FROM transactions WHERE user_id = ? AND date >= ? AND date <= ?
       GROUP BY month`,
-    [userId, start, isoDate(now)],
+    [userId, start, end],
   );
   const n = rows.length;
   return {
