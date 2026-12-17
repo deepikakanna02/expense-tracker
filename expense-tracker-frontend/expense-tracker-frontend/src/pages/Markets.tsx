@@ -27,12 +27,17 @@ const loadWatch = (): string[] => {
 };
 
 function Change({ q, size = 'sm' }: { q: Quote; size?: 'sm' | 'lg' }) {
-  const up = q.change >= 0;
+  // Prices are rounded to paise, so anything under half a paisa is "unchanged".
+  const dir = Math.abs(q.change) < 0.005 ? 'flat' : q.change > 0 ? 'up' : 'down';
   return (
-    <span className={`k-pill ${up ? 'k-pill-up' : 'k-pill-down'}`} style={size === 'lg' ? { fontSize: 13, padding: '3px 10px' } : undefined}>
-      <span aria-hidden="true">{up ? '▲' : '▼'}</span>
-      <span className="k-sr">{up ? 'up' : 'down'}</span>
-      {num2(Math.abs(q.change))} ({signedPct(q.changePercent, 2)})
+    <span className={`k-pill ${dir === 'up' ? 'k-pill-up' : dir === 'down' ? 'k-pill-down' : ''}`} style={size === 'lg' ? { fontSize: 13, padding: '3px 10px' } : undefined}>
+      {dir !== 'flat' && <span aria-hidden="true">{dir === 'up' ? '▲' : '▼'}</span>}
+      {dir === 'flat' ? 'Unchanged' : (
+        <>
+          <span className="k-sr">{dir}</span>
+          {num2(Math.abs(q.change))} ({signedPct(q.changePercent, 2)})
+        </>
+      )}
     </span>
   );
 }
