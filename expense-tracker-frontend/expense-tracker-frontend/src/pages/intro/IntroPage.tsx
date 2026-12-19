@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useAuth } from '../../lib/auth';
 import { RefractFilter } from '../../components/AppShell';
 import Hero from './sections/Hero';
@@ -17,6 +17,17 @@ export default function IntroPage() {
   const cta = token ? '/app' : '/register';
   const ctaLabel = token ? 'Open Kosh' : 'Get started';
 
+  const root = useRef<HTMLDivElement>(null);
+  // Decorative loops (the chart pulse, the card float, the ticker, the orb, the falling notes) run only while their
+  // section is on screen; data-run is set here, outside React's className, so re-renders never clear it.
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) (e.target as HTMLElement).toggleAttribute('data-run', e.isIntersecting);
+    });
+    root.current?.querySelectorAll('section').forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     const prev = document.body.style.background;
     document.body.style.background = '#0d0205';
@@ -27,6 +38,7 @@ export default function IntroPage() {
 
   return (
     <div
+      ref={root}
       className="ff kosh-intro"
       style={{ boxSizing: 'border-box', padding: 12, color: '#f7f7f5', fontSize: 15, fontFeatureSettings: "'tnum' 1", minHeight: '100vh' }}
     >

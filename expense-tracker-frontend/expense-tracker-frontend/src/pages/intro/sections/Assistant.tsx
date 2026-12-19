@@ -87,7 +87,7 @@ export default function Assistant() {
               </button>
             ))}
           </div>
-          <div className="gl rf chatw" style={{ borderRadius: "30px", overflow: "hidden" }}>
+          <div className="gl chatw" style={{ borderRadius: "30px", overflow: "hidden" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 22px", borderBottom: "1px solid rgba(255,255,255,.1)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                 <span className="av avm" aria-hidden="true" />
