@@ -12,9 +12,9 @@ export default function Close({ cta, ctaLabel }: { cta: string; ctaLabel: string
         </span>
       </h2>
       <div style={{ marginTop: "36px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "20px" }}>
-        <Link to={cta} className="cap press wbtn" style={{ minHeight: "54px", padding: "0 30px", border: "0", background: "#f7f7f5", color: "#2a0811", font: "inherit", fontSize: "15px", fontWeight: "600", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>{ctaLabel === "Get started" ? "Start for free" : ctaLabel}</Link>
+        <Link to={cta} className="cap press wbtn" style={{ minHeight: "54px", padding: "0 30px", border: "0", background: "#f7f7f5", color: "#2a0811", font: "inherit", fontSize: "15px", fontWeight: "600", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>{ctaLabel}</Link>
         <p style={{ margin: "0", fontSize: "13px", color: "rgba(255,255,255,.65)" }}>
-          © 2026 Kosh · Made in Bengaluru
+          © 2026 Kosh
         </p>
       </div>
     </section>
