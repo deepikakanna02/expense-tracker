@@ -27,7 +27,8 @@ export function toPg(sql: string): string {
   let out = sql.replace(/\?/g, () => `$${++n}`);
   if (/^\s*INSERT\s+OR\s+IGNORE\s+/i.test(out)) out = `${out.replace(/INSERT\s+OR\s+IGNORE\s+/i, 'INSERT ')} ON CONFLICT DO NOTHING`;
   if (ID_TABLES.test(out) && !/\bRETURNING\b/i.test(out)) out += ' RETURNING id';
-  return out;
+  // Timestamps are stored in UTC without relying on the session time zone, which poolers such as Neon's can't set.
+  return out.replace(/\bCURRENT_TIMESTAMP\b/gi, "(now() AT TIME ZONE 'UTC')");
 }
 
 let pool: pg.Pool | null = null;
@@ -38,7 +39,9 @@ if (isPostgres) {
   pg.types.setTypeParser(20, (v) => parseInt(v, 10)); // int8, e.g. COUNT(*)
   pg.types.setTypeParser(1700, (v) => parseFloat(v)); // numeric
   pg.types.setTypeParser(1114, (v) => v.slice(0, 19)); // timestamp without time zone
-  pool = new pg.Pool({ connectionString: url, options: '-c TimeZone=UTC', max: 5 });
+  // No startup options: connection poolers (Neon's, PgBouncer) refuse them. SSL comes from sslmode in the URL;
+  // channel_binding=require (Neon's default URLs) turns on SCRAM-SHA-256-PLUS.
+  pool = new pg.Pool({ connectionString: url, max: 5, enableChannelBinding: /channel_binding=require/i.test(url) });
 } else {
   lite = new sqlite3.Database(url);
 }

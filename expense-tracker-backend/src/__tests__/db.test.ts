@@ -14,9 +14,17 @@ describe('toPg (SQLite dialect to Postgres)', () => {
       'INSERT INTO transactions (a) VALUES ($1) ON CONFLICT DO NOTHING RETURNING id',
     );
   });
+  it('writes timestamps in UTC without depending on the session time zone', () => {
+    expect(toPg('UPDATE fire_profiles SET updated_at = CURRENT_TIMESTAMP WHERE user_id = ?')).toBe(
+      "UPDATE fire_profiles SET updated_at = (now() AT TIME ZONE 'UTC') WHERE user_id = $1",
+    );
+  });
   it('leaves upserts alone apart from placeholders', () => {
     expect(toPg('INSERT INTO fire_profiles (user_id, data) VALUES (?, ?) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data')).toBe(
       'INSERT INTO fire_profiles (user_id, data) VALUES ($1, $2) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data',
+    );
+    expect(toPg('INSERT INTO fire_profiles (user_id, updated_at) VALUES (?, CURRENT_TIMESTAMP)')).toBe(
+      "INSERT INTO fire_profiles (user_id, updated_at) VALUES ($1, (now() AT TIME ZONE 'UTC'))",
     );
   });
 });
