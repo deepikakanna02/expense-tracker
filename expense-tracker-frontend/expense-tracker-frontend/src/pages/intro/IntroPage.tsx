@@ -25,7 +25,22 @@ export default function IntroPage() {
       for (const e of entries) (e.target as HTMLElement).toggleAttribute('data-run', e.isIntersecting);
     });
     root.current?.querySelectorAll('section').forEach((s) => io.observe(s));
-    return () => io.disconnect();
+    // The assistant and goals boxes play their fly-in once, as each one comes into view.
+    const pop = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.setAttribute('data-in', '');
+          pop.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    root.current?.querySelectorAll('.gup, .chatw').forEach((el) => pop.observe(el));
+    return () => {
+      io.disconnect();
+      pop.disconnect();
+    };
   }, []);
 
   useEffect(() => {
