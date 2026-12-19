@@ -89,14 +89,20 @@ export const getDashboard = async (req: Request, res: Response) => {
     [userId, start, end],
   );
 
-  const totals = await sumRange(userId, '0000-01-01', '9999-12-31');
+  // All-time totals and the transaction count in one pass over the index.
+  const totals = await get<{ n: number; income: number | null; expense: number | null }>(
+    `SELECT COUNT(*) AS n,
+            SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) AS income,
+            SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) AS expense
+       FROM transactions WHERE user_id = ?`,
+    [userId],
+  );
   const recent = await all(
     `SELECT t.id, t.amount, t.type, t.description, t.date, t.category_id, t.source, c.name AS category_name
        FROM transactions t LEFT JOIN categories c ON t.category_id = c.id
       WHERE t.user_id = ? ORDER BY t.date DESC, t.id DESC LIMIT 6`,
     [userId],
   );
-  const count = await get<{ n: number }>('SELECT COUNT(*) AS n FROM transactions WHERE user_id = ?', [userId]);
 
   res.json({
     success: true,
@@ -109,11 +115,11 @@ export const getDashboard = async (req: Request, res: Response) => {
       categoryBreakdown,
       recent,
       averages: await monthlyAverages(userId, now),
-      transactionCount: count?.n ?? 0,
+      transactionCount: totals?.n ?? 0,
       // Kept for older clients.
-      totalIncome: totals.income,
-      totalExpense: totals.expense,
-      balance: totals.income - totals.expense,
+      totalIncome: totals?.income ?? 0,
+      totalExpense: totals?.expense ?? 0,
+      balance: (totals?.income ?? 0) - (totals?.expense ?? 0),
     },
   });
 };
