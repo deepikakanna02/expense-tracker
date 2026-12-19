@@ -31,7 +31,7 @@ export const getCategories = async (_req: Request, res: Response) => {
        LEFT JOIN transactions t ON t.category_id = c.id
       WHERE c.user_id = ?
       GROUP BY c.id
-      ORDER BY c.name COLLATE NOCASE`,
+      ORDER BY lower(c.name)`,
     [userIdOf(res)],
   );
   res.json({ success: true, data: categories });

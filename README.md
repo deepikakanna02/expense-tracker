@@ -70,6 +70,8 @@ Kosh is a full-stack personal finance app for India. It tracks spending, reads b
 ### Accounts, design and accessibility
 - Sign-up and login with JWT sessions that expire after 7 days. You return to the page you were on, and only same-site paths are followed.
 - Scroll-animated landing page and a glass-style app ported from the approved Kosh designs. Works on phones, tablets and desktops.
+- **Landing-page motion follows the Emil Kowalski and Impeccable animation guidelines:** only `transform` and `opacity` animate, so the falling ₹500 notes run on the compositor (0 layouts a second while the scene plays, down from 29). Loops pause while their section is offscreen, the total counts up once when it is first seen, presses use `scale(.97)` with a strong ease-out, and hover effects apply only to mouse and trackpad devices. With reduced motion turned on, things fade in instead of moving, and the notes rest on the pile.
+- The ₹500 note is drawn from scratch after the real note's layout: an engraved portrait, a windowed thread, a green ₹500 and all-zero specimen number panels. No photograph is used. Its source is [`docs/design/note-500.html`](docs/design/note-500.html).
 - Charts have text descriptions for screen readers. Focus is visible and dialogs keep keyboard focus. Motion and transparency are reduced when your system asks for it.
 
 <p>
@@ -80,9 +82,9 @@ Kosh is a full-stack personal finance app for India. It tracks spending, reads b
 ## Tech stack
 
 - **Frontend:** React 19, TypeScript, Vite, React Router 7, axios. Charts are hand-written SVG with hover tooltips (the cash-flow bars also take keyboard focus) and `role="img"` labels; there is no chart library.
-- **Backend:** Node 20+, Express 5, TypeScript, SQLite, JWT auth (7-day expiry), bcrypt.
-- **Testing:** Vitest and Supertest. There are 53 backend tests: API regressions, SMS parser, assistant and market service. There are 28 frontend tests: FIRE maths and formatting.
-- **CI:** GitHub Actions runs typecheck, lint, tests and production builds for both apps on every push and pull request.
+- **Backend:** Node 20+, Express 5, TypeScript, JWT auth (7-day expiry), bcrypt. **SQLite** for local development and tests, **Postgres** when hosted. One small data layer serves both (see below).
+- **Testing:** Vitest and Supertest. There are 57 backend tests: API regressions, SMS parser, assistant, market service and the Postgres SQL adapter. They run on SQLite and on Postgres. There are 28 frontend tests: FIRE maths and formatting.
+- **CI:** GitHub Actions runs typecheck, lint, tests and production builds for both apps on every push and pull request. It also runs the full backend suite against a Postgres 16 service container.
 
 ## Architecture
 
@@ -96,7 +98,7 @@ expense-tracker-backend                             Express API
   src/routes           auth, transactions, categories, dashboard, market, fire, sms, assistant
   src/controllers      request validation and responses ({ success, data } / { success, error })
   src/services         smsParser, assistant, market (Yahoo Finance + cache), periods
-  src/config           SQLite connection, schema and in-place migrations
+  src/config           database layer (SQLite or Postgres, chosen by DATABASE_URL), schema, migrations
   src/__tests__        Vitest + Supertest against an in-memory database
 ```
 
@@ -132,7 +134,8 @@ The database file is created and migrated on first start. Existing databases fro
 | Name | Purpose |
 | --- | --- |
 | `PORT` | API port, default 3000 |
-| `DATABASE_URL` | SQLite file path, default `expense_tracker.db` |
+| `DATABASE_URL` | A SQLite file path (default `expense_tracker.db`, or `:memory:`), or a `postgres://` URL for hosting |
+| `TRUST_PROXY` | Set to `1` behind a reverse proxy such as Render's, so rate limits see the real client IP |
 | `JWT_SECRET` | Required. The server refuses to start without it. |
 | `CORS_ORIGINS` | Comma-separated list of allowed web origins |
 
@@ -164,10 +167,12 @@ All endpoints except auth, health and the SMS webhook need `Authorization: Beare
 - CSV export neutralises spreadsheet formulas.
 - SMS import stores the amount, date, merchant and a hash for de-duplication, not the message text. Webhook links are random, revocable tokens.
 - After login, redirects only follow same-site paths.
+- No secrets in the repository: `.env` and database files are ignored by git, and an early commit that included them was removed from the history. The JWT secret that commit contained was never used in production; the live API uses a different, randomly generated one.
 
 ## Notes and limits
 
-- **Hosting:** the frontend is on Vercel and the API on Render's free plan. The API sleeps after 15 minutes without traffic, so the first request after that can take about a minute. The free plan has no persistent disk, so the SQLite demo database resets whenever the API redeploys or restarts. For real use, attach a Render disk (paid plan) or move to Postgres.
+- **Hosting:** the frontend is on Vercel and the API on Render's free plan. The API sleeps after 15 minutes without traffic, so the first request after that can take about a minute. The web service has no persistent disk, so the hosted API keeps its data in **Postgres** (`kosh-db` on Render, same region). Accounts and transactions survive restarts and redeploys. Render's free Postgres expires 30 days after creation. To keep the data, upgrade it to a paid plan, or point `DATABASE_URL` at any other Postgres, such as Neon's or Supabase's free tier. No code change is needed.
+- **Running the tests on Postgres:** `TEST_DATABASE_URL=postgres://user:pass@localhost:5432/db npx vitest run --no-file-parallelism` (from `expense-tracker-backend`, against an empty database).
 
 - **Market data** comes from Yahoo Finance's public chart endpoint. It is delayed and for information only. Real-time NSE/BSE data needs an exchange licence. Kosh is not a SEBI-registered adviser and nothing in it is investment advice.
 - **SMS on iPhone:** iOS does not let any app read SMS, so iPhone users paste messages in. A native Android app could read SMS directly, but Google Play restricts that permission to default SMS apps.
