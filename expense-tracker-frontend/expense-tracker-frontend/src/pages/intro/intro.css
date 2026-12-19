@@ -151,13 +151,16 @@
 .ring{stroke-dasharray:188.5;stroke-dashoffset:calc(188.5 * (1 - var(--p)))}
 .nudge{background:linear-gradient(120deg,rgba(243,182,196,.16),rgba(233,214,168,.08));box-shadow:inset 0 0 0 1px rgba(243,182,196,.28)}
 @supports (animation-timeline:view()){
-  /* Boxes on the later slides assemble like "Your month": each flies in from its own side, tilted, and settles as you scroll */
-  .gup{animation:asm linear both;animation-timeline:view();animation-range:entry calc(var(--i) * 6%) cover calc(38% + var(--i) * 6%)}
   .ring{animation:ring linear both;animation-timeline:view();animation-range:entry 30% cover 50%}
   @keyframes ring{from{stroke-dashoffset:188.5}}
   .ms{animation:fade linear both;animation-timeline:view();animation-range:entry calc(45% + var(--i) * 5%) cover calc(55% + var(--i) * 5%)}
-  .chatw{--x:150px;--y:120px;--r:6deg;animation:asm linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
 }
+/* Boxes on the assistant and goals slides fly in from their own side, tilted, like "Your month". They play once, on their own,
+   when each box comes into view (IntroPage sets data-in), so they never stop half-assembled when the scrolling stops. */
+.chatw{--x:150px;--y:120px;--r:6deg}
+.gup:not([data-in]),.chatw:not([data-in]){opacity:0}
+.gup[data-in],.chatw[data-in]{animation:asm .7s cubic-bezier(.23,1,.32,1) calc(var(--i,0) * 90ms) backwards}
+@keyframes asm{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.9)}}
 .kosh-intro :is(button,a):focus-visible{outline:2px solid #ffffff;outline-offset:3px}
 @media (prefers-reduced-transparency:reduce){.gl,.rf{background:rgba(20,10,12,.92)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.gl::before{display:none}}
 /* Loops pause while their section is offscreen (IntroPage sets data-run on the section in view). */
@@ -167,5 +170,5 @@
    the notes rest on the pile and the total shows in full. */
 @media (prefers-reduced-motion:reduce){
   .kosh-intro *{animation:none!important;transition-property:opacity,background-color,color!important}
-  .kosh-intro .ln>span,.kosh-intro .in1,.kosh-intro .in2,.kosh-intro .in3,.kosh-intro .fade{animation:fade .5s cubic-bezier(.23,1,.32,1) .1s backwards!important}
+  .kosh-intro .ln>span,.kosh-intro .in1,.kosh-intro .in2,.kosh-intro .in3,.kosh-intro .fade,.kosh-intro .gup[data-in],.kosh-intro .chatw[data-in]{animation:fade .5s cubic-bezier(.23,1,.32,1) .1s backwards!important}
 }
