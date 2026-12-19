@@ -1,4 +1,4 @@
-import { all, exec, run } from './db';
+import { all, exec, isPostgres, run } from './db';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
@@ -37,6 +37,47 @@ CREATE TABLE IF NOT EXISTS fire_profiles (
 );
 `;
 
+/**
+ * The same tables in Postgres. Dates stay 'YYYY-MM-DD' text, as in SQLite, so date range filters and
+ * substr(date, 1, 7) behave identically; every later column is part of the table from the start.
+ */
+const SCHEMA_PG = `
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  password TEXT NOT NULL,
+  name TEXT,
+  sms_token TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS categories (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS transactions (
+  id SERIAL PRIMARY KEY,
+  amount DOUBLE PRECISION NOT NULL,
+  type TEXT NOT NULL DEFAULT 'expense',
+  description TEXT,
+  date TEXT NOT NULL,
+  category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  source TEXT NOT NULL DEFAULT 'manual',
+  external_ref TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS fire_profiles (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  data TEXT NOT NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+`;
+
 /** Columns added after the first release. Added in place so existing databases keep their data. */
 const COLUMN_MIGRATIONS: { table: string; column: string; ddl: string }[] = [
   { table: 'users', column: 'name', ddl: 'ALTER TABLE users ADD COLUMN name TEXT' },
@@ -60,6 +101,11 @@ let ready: Promise<void> | null = null;
 /** Creates tables and runs column migrations. Safe to call more than once. */
 export function initDb(): Promise<void> {
   ready ??= (async () => {
+    if (isPostgres) {
+      await exec(SCHEMA_PG);
+      await exec(INDEXES);
+      return;
+    }
     await run('PRAGMA foreign_keys = ON');
     await exec(SCHEMA);
     for (const m of COLUMN_MIGRATIONS) {

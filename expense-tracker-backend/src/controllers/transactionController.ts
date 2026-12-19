@@ -35,7 +35,7 @@ function filters(req: Request, userId: number) {
     params.push(parseDate(end_date));
   }
   if (typeof search === 'string' && search.trim()) {
-    where += ' AND (t.description LIKE ? OR c.name LIKE ?)';
+    where += ' AND (lower(t.description) LIKE lower(?) OR lower(c.name) LIKE lower(?))';
     params.push(`%${search.trim()}%`, `%${search.trim()}%`);
   }
   return { where, params };
