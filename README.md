@@ -167,7 +167,7 @@ All endpoints except auth, health and the SMS webhook need `Authorization: Beare
 - CSV export neutralises spreadsheet formulas.
 - SMS import stores the amount, date, merchant and a hash for de-duplication, not the message text. Webhook links are random, revocable tokens.
 - After login, redirects only follow same-site paths.
-- No secrets in the repository: `.env` and database files are ignored by git, and an early commit that included them was removed from the history. The JWT secret that commit contained was never used in production; the live API uses a different, randomly generated one.
+- No secrets in the repository: `.env` and database files are ignored by git, and an early commit that included them was removed from the branch history. GitHub can still show that old commit by its ID, through closed pull requests, until GitHub Support clears it. The JWT secret it contained was never used in production; the live API uses a different, randomly generated one.
 
 ## Notes and limits
 
