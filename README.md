@@ -172,7 +172,7 @@ All endpoints except auth, health and the SMS webhook need `Authorization: Beare
 
 ## Notes and limits
 
-- **Hosting:** the frontend is on Vercel and the API on Render's free plan. The API sleeps after 15 minutes without traffic, so the first request after that can take about a minute. The web service has no persistent disk, so the hosted API keeps its data in **Postgres** (`kosh-db` on Render, same region). Accounts and transactions survive restarts and redeploys. Render's free Postgres expires 30 days after creation. To keep the data, upgrade it to a paid plan, or point `DATABASE_URL` at any other Postgres, such as Neon's or Supabase's free tier. No code change is needed.
+- **Hosting:** the frontend is on Vercel and the API on Render's free plan. The API sleeps after 15 minutes without traffic, so the first request after that can take about a minute. The web service has no persistent disk, so the hosted API keeps its data in **Postgres on [Neon](https://neon.tech)'s free tier**, which doesn't expire and needs no card. Accounts and transactions survive restarts and redeploys. Any Postgres works: set `DATABASE_URL` to its URL. Neon's pooled URLs (with `sslmode=require&channel_binding=require`) are supported; the adapter sends no session startup options, because poolers refuse them, and writes timestamps in UTC itself.
 - **Running the tests on Postgres:** `TEST_DATABASE_URL=postgres://user:pass@localhost:5432/db npx vitest run --no-file-parallelism` (from `expense-tracker-backend`, against an empty database).
 
 - **Market data** comes from Yahoo Finance's public chart endpoint. It is delayed and for information only. Real-time NSE/BSE data needs an exchange licence. Kosh is not a SEBI-registered adviser and nothing in it is investment advice.
