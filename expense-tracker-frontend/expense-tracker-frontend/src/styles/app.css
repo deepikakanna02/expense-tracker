@@ -18,6 +18,22 @@
   --k-up: #166534;
   --k-down: #b42318;
   --k-gold: #a07a30;
+  --k-faint: #8a8a84;
+  --k-faint-2: #a1a19b;
+  /* Chart colours: c1 is the main series (expenses, savings), c2 the second (income, middle market) */
+  --k-c1: #4a0f1f;
+  --k-c2: #b06474;
+  --k-c-gold: #a07a30;
+  --k-split-1: #4a0f1f;
+  --k-split-2: #8a2e45;
+  --k-split-3: #b06474;
+  --k-split-4: #d9a3b0;
+  --k-split-5: #ebd3d9;
+  --k-chart-grid: rgba(24, 24, 27, 0.07);
+  --k-chart-axis: rgba(24, 24, 27, 0.14);
+  --k-chart-mark: rgba(24, 24, 27, 0.25);
+  --k-chart-hair: rgba(24, 24, 27, 0.3);
+  --k-chart-ring: #fff;
   --k-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --k-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Geist, Inter, system-ui, sans-serif;
 }
@@ -274,6 +290,43 @@ a:hover {
   color: var(--k-muted);
 }
 
+/* Theme switch: Light / Dark / System */
+.k-theme {
+  margin: auto 8px 0;
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(24, 24, 27, 0.06);
+}
+
+.k-theme button {
+  flex: 1;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--k-muted);
+  display: grid;
+  place-items: center;
+  transition: background-color 150ms var(--k-ease-out), color 150ms var(--k-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .k-theme button:hover {
+    color: var(--k-ink);
+  }
+}
+
+.k-theme button[aria-checked='true'] {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.12);
+  color: var(--k-ink);
+}
+
+.k-theme + .k-me {
+  margin-top: 0;
+}
+
 .k-me {
   margin-top: auto;
   display: flex;
@@ -390,8 +443,15 @@ a:hover {
   .k-nav > * {
     flex: none;
   }
-  .k-me {
+  .k-theme {
     margin: 0 0 0 auto;
+  }
+  .k-theme button {
+    width: 32px;
+  }
+  .k-me,
+  .k-theme + .k-me {
+    margin: 0;
     padding: 0;
   }
   .k-me-name {
@@ -924,6 +984,8 @@ textarea.k-input {
 }
 
 .k-badge {
+  background: var(--b);
+  color: var(--f);
   flex: none;
   width: 26px;
   height: 26px;

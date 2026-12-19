@@ -138,11 +138,11 @@ export default function Dashboard() {
             </h2>
             <span className="k-legend" aria-hidden="true">
               <span>
-                <span className="k-dot" style={{ background: '#b06474' }} />
+                <span className="k-dot" style={{ background: 'var(--k-c2)' }} />
                 Income
               </span>
               <span>
-                <span className="k-dot" style={{ background: '#4a0f1f' }} />
+                <span className="k-dot" style={{ background: 'var(--k-c1)' }} />
                 Spent
               </span>
             </span>
@@ -156,7 +156,7 @@ export default function Dashboard() {
               <h2 id="cat" className="k-h2">
                 Spending by category
               </h2>
-              <Link to="/app/categories" style={{ fontSize: 13, color: '#3f3f3b' }}>
+              <Link to="/app/categories" style={{ fontSize: 13, color: 'var(--k-ink-3)' }}>
                 View all
               </Link>
             </div>
@@ -175,7 +175,7 @@ export default function Dashboard() {
               <h2 id="tx" className="k-h2">
                 Recent transactions
               </h2>
-              <Link to="/app/transactions" style={{ fontSize: 13, color: '#3f3f3b' }}>
+              <Link to="/app/transactions" style={{ fontSize: 13, color: 'var(--k-ink-3)' }}>
                 View all
               </Link>
             </div>

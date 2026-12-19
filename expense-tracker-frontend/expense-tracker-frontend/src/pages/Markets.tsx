@@ -135,7 +135,7 @@ export default function Markets() {
       : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', ...(range === '5y' || range === '1y' ? { year: '2-digit' } : {}), timeZone: 'Asia/Kolkata' });
   };
   const up = points.length > 1 ? points[points.length - 1].c >= (range === '1d' && chart ? chart.quote.previousClose : points[0].c) : true;
-  const lineColor = up ? '#166534' : '#b42318';
+  const lineColor = up ? 'var(--k-up)' : 'var(--k-down)';
 
   // Quotes for symbols removed from the watchlist can linger until the next fetch, so filter them out.
   const myQuotes = watchQuotes.filter((q) => watch.includes(q.symbol));
@@ -160,7 +160,7 @@ export default function Markets() {
           </p>
         </div>
         <div className="k-glass k-rf k-cap k-toolbar">
-          <span style={{ padding: '0 8px', fontSize: 12, color: '#52524d' }}>
+          <span style={{ padding: '0 8px', fontSize: 12, color: 'var(--k-muted)' }}>
             {data ? `Updated ${new Date(data.fetchedAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}` : ''}
           </span>
           <button type="button" className="k-btn k-btn-ghost k-press" onClick={loadOverview}>
@@ -191,10 +191,10 @@ export default function Markets() {
                 border: 0,
                 textAlign: 'left',
                 padding: '14px 16px',
-                outline: selected === q.symbol ? '1.5px solid #4a0f1f' : undefined,
+                outline: selected === q.symbol ? '1.5px solid var(--k-c1)' : undefined,
               }}
             >
-              <p style={{ margin: 0, fontSize: 12, letterSpacing: '.04em', color: '#52524d' }}>{q.name}</p>
+              <p style={{ margin: 0, fontSize: 12, letterSpacing: '.04em', color: 'var(--k-muted)' }}>{q.name}</p>
               <p className="k-serif" style={{ margin: '4px 0 6px', fontSize: 24 }}>
                 {num2(q.price)}
               </p>
@@ -217,7 +217,7 @@ export default function Markets() {
                   {num2(selectedQuote.price)}
                 </span>
                 <Change q={selectedQuote} size="lg" />
-                <span style={{ fontSize: 12, color: '#52524d' }}>
+                <span style={{ fontSize: 12, color: 'var(--k-muted)' }}>
                   {selectedQuote.dayLow !== null && selectedQuote.dayHigh !== null && `Day range ${num2(selectedQuote.dayLow)} – ${num2(selectedQuote.dayHigh)} · `}
                   {timeOf(selectedQuote.marketTime)}
                 </span>
@@ -232,7 +232,7 @@ export default function Markets() {
             key={`${selected}-${range}`}
             xs={points.map((p) => p.t)}
             series={[{ key: 'price', label: 'Price', color: lineColor, values: points.map((p) => p.c), area: true }]}
-            target={range === '1d' && chart ? { value: chart.quote.previousClose, label: `Prev. close ${num2(chart.quote.previousClose)}`, color: '#8a8a84' } : undefined}
+            target={range === '1d' && chart ? { value: chart.quote.previousClose, label: `Prev. close ${num2(chart.quote.previousClose)}`, color: 'var(--k-faint)' } : undefined}
             formatX={fmtX}
             formatY={num2}
             formatYAxis={(v) => Math.round(v).toLocaleString('en-IN')}
@@ -327,16 +327,16 @@ export default function Markets() {
               {[...myQuotes.map((q) => ({ q, mine: true })), ...(data?.stocks ?? []).filter((s) => !watch.includes(s.symbol)).map((q) => ({ q, mine: false }))].map(({ q, mine }) => (
                 <tr key={q.symbol}>
                   <th scope="row">
-                    <button type="button" className="k-link-btn" style={{ textDecoration: 'none', color: '#18181b', fontWeight: 500 }} onClick={() => setSelected(q.symbol)}>
+                    <button type="button" className="k-link-btn" style={{ textDecoration: 'none', color: 'var(--k-ink)', fontWeight: 500 }} onClick={() => setSelected(q.symbol)}>
                       {shortName(q)}
                     </button>{' '}
-                    <span style={{ color: '#8a8a84', fontSize: 12 }}>{q.symbol.replace('.NS', '')}</span> {mine && <span className="k-pill k-pill-maroon">Watching</span>}
+                    <span style={{ color: 'var(--k-faint)', fontSize: 12 }}>{q.symbol.replace('.NS', '')}</span> {mine && <span className="k-pill k-pill-maroon">Watching</span>}
                   </th>
                   <td className="k-num">₹{num2(q.price)}</td>
                   <td className="k-num">
                     <Change q={q} />
                   </td>
-                  <td className="k-num" style={{ color: '#52524d' }}>
+                  <td className="k-num" style={{ color: 'var(--k-muted)' }}>
                     {q.dayLow !== null && q.dayHigh !== null ? `${num2(q.dayLow)} – ${num2(q.dayHigh)}` : '—'}
                   </td>
                   <td>
@@ -353,7 +353,7 @@ export default function Markets() {
             </tbody>
           </table>
         </div>
-        <p style={{ margin: 0, padding: '12px 24px 18px', fontSize: 12, color: '#52524d', lineHeight: 1.5 }}>
+        <p style={{ margin: 0, padding: '12px 24px 18px', fontSize: 12, color: 'var(--k-muted)', lineHeight: 1.5 }}>
           Source: {data?.source ?? 'Yahoo Finance (delayed)'}. NSE and BSE prices can be up to 15 minutes old. Exchange holidays are not shown in the
           open/closed label. Kosh does not offer trading and this is not investment advice.
         </p>

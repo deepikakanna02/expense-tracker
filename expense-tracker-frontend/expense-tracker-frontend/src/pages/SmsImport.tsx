@@ -139,7 +139,7 @@ export default function SmsImport() {
           placeholder="Paste one or more SMS. Leave a blank line between messages."
         />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12, gap: 12, flexWrap: 'wrap' }}>
-          <small style={{ color: '#52524d' }}>On Android, long-press a message, tap Copy, then paste here. Up to 200 at a time.</small>
+          <small style={{ color: 'var(--k-muted)' }}>On Android, long-press a message, tap Copy, then paste here. Up to 200 at a time.</small>
           <button type="button" className="k-btn k-btn-primary k-press" onClick={preview} disabled={busy || !text.trim()}>
             {busy && !rows ? 'Reading…' : 'Find transactions'}
           </button>
@@ -152,7 +152,7 @@ export default function SmsImport() {
             <h2 id="review-h" className="k-h2">
               2. Check and import
             </h2>
-            <span style={{ fontSize: 13, color: '#52524d' }}>
+            <span style={{ fontSize: 13, color: 'var(--k-muted)' }}>
               Found {rows.length}, skipped {skipped.length}
             </span>
           </div>
@@ -184,7 +184,7 @@ export default function SmsImport() {
                           checked={r.include}
                           aria-label={`Import ${r.description}, ${inr2(r.amount)}`}
                           onChange={(e) => update(i, { include: e.target.checked })}
-                          style={{ width: 16, height: 16, accentColor: '#4a0f1f' }}
+                          style={{ width: 16, height: 16, accentColor: 'var(--k-c1)' }}
                         />
                       </td>
                       <th scope="row" title={r.raw}>
@@ -231,7 +231,7 @@ export default function SmsImport() {
                         </select>
                       </td>
                       <td style={{ whiteSpace: 'nowrap' }}>{shortDate(r.date)}</td>
-                      <td className="k-num" style={{ color: r.type === 'income' ? '#166534' : undefined }}>
+                      <td className="k-num" style={{ color: r.type === 'income' ? 'var(--k-up)' : undefined }}>
                         {r.type === 'income' ? '+' : '−'}
                         {inr2(r.amount)}
                       </td>
@@ -243,13 +243,13 @@ export default function SmsImport() {
           )}
           {skipped.length > 0 && (
             <details style={{ padding: '12px 24px 0' }}>
-              <summary style={{ cursor: 'pointer', fontSize: 13, color: '#3f3f3b' }}>
+              <summary style={{ cursor: 'pointer', fontSize: 13, color: 'var(--k-ink-3)' }}>
                 {skipped.length} message{skipped.length === 1 ? '' : 's'} skipped
               </summary>
-              <ul style={{ margin: '10px 0 0', paddingLeft: 18, fontSize: 12.5, color: '#52524d', lineHeight: 1.6 }}>
+              <ul style={{ margin: '10px 0 0', paddingLeft: 18, fontSize: 12.5, color: 'var(--k-muted)', lineHeight: 1.6 }}>
                 {skipped.map((s, i) => (
                   <li key={i}>
-                    <strong style={{ color: '#27272a' }}>{s.reason}:</strong> {s.raw.slice(0, 120)}
+                    <strong style={{ color: 'var(--k-ink-2)' }}>{s.reason}:</strong> {s.raw.slice(0, 120)}
                     {s.raw.length > 120 ? '…' : ''}
                   </li>
                 ))}
@@ -279,11 +279,11 @@ export default function SmsImport() {
           <h2 id="auto-h" className="k-h2" style={{ marginBottom: 6 }}>
             Automatic import on Android
           </h2>
-          <p style={{ margin: '0 0 14px', fontSize: 13.5, lineHeight: 1.6, color: '#27272a' }}>
+          <p style={{ margin: '0 0 14px', fontSize: 13.5, lineHeight: 1.6, color: 'var(--k-ink-2)' }}>
             A website can't read your SMS, but an SMS-forwarding app on your Android phone can send bank alerts to your private Kosh link as they arrive.
             Kosh then files them for you, without duplicates.
           </p>
-          <ol style={{ margin: '0 0 16px', paddingLeft: 18, fontSize: 13.5, lineHeight: 1.7, color: '#27272a' }}>
+          <ol style={{ margin: '0 0 16px', paddingLeft: 18, fontSize: 13.5, lineHeight: 1.7, color: 'var(--k-ink-2)' }}>
             <li>Install an SMS forwarder that can send to a webhook (search the Play Store for "SMS forwarder webhook").</li>
             <li>Add a rule for your bank's sender IDs only (for example HDFCBK, ICICIB, SBIINB), not all messages.</li>
             <li>
@@ -313,7 +313,7 @@ export default function SmsImport() {
                   {copied ? 'Copied' : 'Copy'}
                 </button>
               </div>
-              <small style={{ color: '#52524d', lineHeight: 1.5 }}>
+              <small style={{ color: 'var(--k-muted)', lineHeight: 1.5 }}>
                 Anyone with this link can add transactions to your account, so keep it private.{' '}
                 <button type="button" className="k-link-btn" onClick={rotate}>
                   Make a new link
@@ -332,7 +332,7 @@ export default function SmsImport() {
           <h2 id="priv-h" className="k-h2" style={{ marginBottom: 10 }}>
             Good to know
           </h2>
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.65, color: '#27272a', display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.65, color: 'var(--k-ink-2)', display: 'flex', flexDirection: 'column', gap: 6 }}>
             <li>Kosh stores the amount, date, merchant and category, not the full message.</li>
             <li>The same message imported twice is only saved once.</li>
             <li>iPhones don't let any app read SMS. On iOS, copy messages and paste them here.</li>

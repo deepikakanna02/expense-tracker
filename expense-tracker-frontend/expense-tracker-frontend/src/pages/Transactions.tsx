@@ -170,13 +170,13 @@ export default function Transactions() {
 
       <section className="k-mat" aria-label="Transactions" style={{ overflow: 'hidden' }}>
         <div className="k-card-head" style={{ padding: '18px 24px 0', marginBottom: 10 }}>
-          <p style={{ margin: 0, color: '#52524d', fontSize: 13 }} aria-live="polite">
+          <p style={{ margin: 0, color: 'var(--k-muted)', fontSize: 13 }} aria-live="polite">
             {rows ? `${rows.length} transaction${rows.length === 1 ? '' : 's'}${filtered ? ' match' : ''}` : 'Loading…'}
           </p>
           {rows && rows.length > 0 && (
             <p style={{ margin: 0, fontSize: 13 }}>
               <span className="k-good">In {inr(totals.income)}</span>
-              <span style={{ margin: '0 8px', color: '#a1a19b' }}>·</span>
+              <span style={{ margin: '0 8px', color: 'var(--k-faint-2)' }}>·</span>
               <span>Out {inr(totals.expense)}</span>
             </p>
           )}
@@ -233,7 +233,7 @@ function PagedTable({ rows, onEdit, onDelete }: { rows: Transaction[]; onEdit: (
     <>
       <TxTable rows={rows.slice(0, shown)} onEdit={onEdit} onDelete={onDelete} />
       {rows.length > shown && (
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '14px 24px 18px', fontSize: 13, color: '#52524d' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '14px 24px 18px', fontSize: 13, color: 'var(--k-muted)' }}>
           <span>
             Showing {shown} of {rows.length}
           </span>
