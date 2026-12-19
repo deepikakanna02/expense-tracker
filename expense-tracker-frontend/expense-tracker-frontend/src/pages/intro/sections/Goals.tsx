@@ -18,7 +18,7 @@ export default function Goals({ cta }: { cta: string }) {
         </p>
       </div>
       <div style={{ marginTop: "56px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "16px", alignItems: "stretch" }}>
-        <div className="gl rf gup" style={{ "--i": "0", borderRadius: "30px", padding: "26px 28px 20px" }}>
+        <div className="gl gup" style={{ "--i": "0", borderRadius: "30px", padding: "26px 28px 20px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "12px" }}>
             <div>
               <p style={{ margin: "0", fontSize: "13px", color: "rgba(255,255,255,.7)" }}>
