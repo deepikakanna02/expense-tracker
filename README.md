@@ -6,7 +6,13 @@ Kosh is a full-stack personal finance app for India. It tracks spending, reads b
 
 **Live demo: [kosh-finance-nine.vercel.app](https://kosh-finance-nine.vercel.app)** (sign up with any email; the API is at [kosh-api-qo8p.onrender.com](https://kosh-api-qo8p.onrender.com/api/health))
 
-![Dashboard](docs/screenshots/dashboard.jpg)
+![Kosh landing page](docs/screenshots/landing.webp)
+
+| Light | Dark |
+|---|---|
+| ![Dashboard, light theme](docs/screenshots/dashboard.webp) | ![Dashboard, dark theme](docs/screenshots/dashboard-dark.webp) |
+
+**Interview notes:** what was built, why, the measured numbers and CV points are in [docs/NOTES.md](docs/NOTES.md).
 
 ## Features
 
@@ -76,17 +82,32 @@ Kosh is a full-stack personal finance app for India. It tracks spending, reads b
 - **Smooth in the app too:** content cards no longer blur what's behind them, and the sidebar and assistant no longer use an SVG refraction filter. Both were recomputed on every scrolled frame. Scrolling the dashboard went from about 24 fps (42ms a frame) to a steady 60 fps (16.8ms), and Transactions and FIRE improved the same way. Presses, the period switch, tooltips and dialogs use a strong ease-out with nothing that bounces, and hover highlights apply only to mouse and trackpad devices.
 - Charts have text descriptions for screen readers. Focus is visible and dialogs keep keyboard focus. Motion and transparency are reduced when your system asks for it.
 
-<p>
-  <img src="docs/screenshots/fire-plan.jpg" width="49%" alt="FIRE planner" />
-  <img src="docs/screenshots/sms-import.jpg" width="49%" alt="SMS import review" />
-</p>
+## Screenshots
+
+The app screenshots use a demo account with sample data. Markets shows real delayed prices from the live site.
+
+| FIRE planner (dark) | Bank SMS import |
+|---|---|
+| ![FIRE planner](docs/screenshots/fire-plan.webp) | ![SMS import review](docs/screenshots/sms-import.webp) |
+
+| Indian markets (live, delayed prices) | On a phone |
+|---|---|
+| ![Markets](docs/screenshots/markets.webp) | <img src="docs/screenshots/mobile.webp" width="300" alt="Dashboard on a phone, dark theme" /> |
 
 ## Tech stack
 
 - **Frontend:** React 19, TypeScript, Vite, React Router 7, axios. Charts are hand-written SVG with hover tooltips (the cash-flow bars also take keyboard focus) and `role="img"` labels; there is no chart library.
 - **Backend:** Node 20+, Express 5, TypeScript, JWT auth (7-day expiry), bcrypt. **SQLite** for local development and tests, **Postgres** when hosted. One small data layer serves both (see below).
-- **Testing:** Vitest and Supertest. There are 57 backend tests: API regressions, SMS parser, assistant, market service and the Postgres SQL adapter. They run on SQLite and on Postgres. There are 28 frontend tests: FIRE maths and formatting.
+- **Testing:** Vitest and Supertest, 90 tests in all. There are 59 backend tests (89.5% line coverage): API regressions, SMS parser, assistant, market service, the Postgres SQL adapter and a query-plan check for the dashboard index. They run on SQLite and on Postgres. There are 31 frontend tests: FIRE maths, formatting and the theme choice.
 - **CI:** GitHub Actions runs typecheck, lint, tests and production builds for both apps on every push and pull request. It also runs the full backend suite against a Postgres 16 service container.
+
+## Performance
+
+Measured, with the method and caveats in [docs/NOTES.md](docs/NOTES.md):
+- **Dashboard API:** a covering index on `transactions(user_id, date, type, amount, category_id)` doubled throughput at 10,000 transactions, from 135 to 284 requests a second (median 359 → 172 ms, zero errors at 50 connections).
+- **Scrolling:** 60 fps with no dropped frames on the dashboard, Transactions and FIRE pages, up from about 24–29 fps.
+- **Landing page:** the falling-notes scene causes no layout work while it plays (it was 29 layouts a second), and main-thread work dropped 78%.
+- **Lighthouse (live, mobile):** Best Practices 100, Accessibility 96 on the landing page and 100 on login, zero layout shift.
 
 ## Architecture
 
