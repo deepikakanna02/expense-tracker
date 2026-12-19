@@ -39,7 +39,7 @@ export default function Register() {
     <AuthLayout title="Every rupee." italic="Explained." blurb="Track your spending, ask questions in plain words, and plan the years ahead.">
       <section className="k-auth-card" aria-labelledby="reg-h">
         <h2 id="reg-h">Create your account</h2>
-        <p className="k-sub">Free, and it takes a minute.</p>
+        <p className="k-sub">It takes a minute.</p>
         <form onSubmit={submit}>
           <label className="k-field">
             <span>Your name</span>
@@ -60,7 +60,7 @@ export default function Register() {
             </p>
           )}
           <button type="submit" className="k-btn k-btn-light k-press" disabled={busy}>
-            {busy ? 'Creating…' : 'Start for free'}
+            {busy ? 'Creating…' : 'Create account'}
           </button>
         </form>
         <p className="k-auth-switch">

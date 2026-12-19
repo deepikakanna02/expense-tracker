@@ -15,6 +15,9 @@
   background:linear-gradient(150deg,rgba(255,255,255,.5),rgba(255,255,255,.05) 40%,rgba(255,255,255,0) 65%,rgba(255,255,255,.18));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 @supports (backdrop-filter:url(#refract)) and (not (font:-apple-system-body)) and (not (-moz-appearance:none)){.rf{backdrop-filter:url(#refract) blur(12px) saturate(160%)}}
+/* Panels that fly in on scroll skip the backdrop blur: over these flat dark gradients it is barely visible, and blurring a
+   moving 600px panel every frame is what made these slides stutter. A touch more fill keeps the glass look. */
+.gl.gup,.gl.chatw{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.1)}
 .press{transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color .2s cubic-bezier(.23,1,.32,1),color .2s cubic-bezier(.23,1,.32,1)}
 .press:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.wbtn:hover{background:#ffffff}}
@@ -148,12 +151,12 @@
 .ring{stroke-dasharray:188.5;stroke-dashoffset:calc(188.5 * (1 - var(--p)))}
 .nudge{background:linear-gradient(120deg,rgba(243,182,196,.16),rgba(233,214,168,.08));box-shadow:inset 0 0 0 1px rgba(243,182,196,.28)}
 @supports (animation-timeline:view()){
-  .gup{animation:gup linear both;animation-timeline:view();animation-range:entry calc(5% + var(--i) * 6%) cover calc(28% + var(--i) * 6%)}
-  @keyframes gup{from{opacity:0;transform:translateY(60px) scale(.97)}}
+  /* Boxes on the later slides assemble like "Your month": each flies in from its own side, tilted, and settles as you scroll */
+  .gup{animation:asm linear both;animation-timeline:view();animation-range:entry calc(var(--i) * 6%) cover calc(38% + var(--i) * 6%)}
   .ring{animation:ring linear both;animation-timeline:view();animation-range:entry 30% cover 50%}
   @keyframes ring{from{stroke-dashoffset:188.5}}
   .ms{animation:fade linear both;animation-timeline:view();animation-range:entry calc(45% + var(--i) * 5%) cover calc(55% + var(--i) * 5%)}
-  .chatw{animation:gup linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+  .chatw{--x:150px;--y:120px;--r:6deg;animation:asm linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
 }
 .kosh-intro :is(button,a):focus-visible{outline:2px solid #ffffff;outline-offset:3px}
 @media (prefers-reduced-transparency:reduce){.gl,.rf{background:rgba(20,10,12,.92)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.gl::before{display:none}}

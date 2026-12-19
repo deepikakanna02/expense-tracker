@@ -37,7 +37,7 @@ export default function Hero({ cta, ctaLabel }: { cta: string; ctaLabel: string 
             </span>
           </h1>
           <div className="fade" style={{ marginTop: "36px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px" }}>
-            <Link to={cta} className="cap press wbtn" style={{ minHeight: "52px", padding: "0 28px", border: "0", background: "#f7f7f5", color: "#2a0811", font: "inherit", fontSize: "15px", fontWeight: "600", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>{ctaLabel === "Get started" ? "Start for free" : ctaLabel}</Link>
+            <Link to={cta} className="cap press wbtn" style={{ minHeight: "52px", padding: "0 28px", border: "0", background: "#f7f7f5", color: "#2a0811", font: "inherit", fontSize: "15px", fontWeight: "600", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>{ctaLabel}</Link>
             <p style={{ margin: "0", maxWidth: "300px", fontSize: "15px", lineHeight: "1.55", color: "rgba(255,255,255,.8)" }}>
               Kosh tracks your spending and answers in plain words, with the numbers behind every answer.
             </p>

@@ -31,7 +31,7 @@ export default function Assistant() {
             Pick a question to see the kind of answer you get, with the numbers it used.
           </p>
           <ul style={{ margin: "40px 0 0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "18px", maxWidth: "380px" }}>
-            <li className="gup" style={{ "--i": "0", display: "flex", gap: "14px", alignItems: "flex-start" }}>
+            <li className="gup" style={{ "--x": "-140px", "--y": "50px", "--r": "-7deg", "--i": "0", display: "flex", gap: "14px", alignItems: "flex-start" }}>
               <span className="gl ico" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 7h16M4 12h16M4 17h10" />
@@ -46,7 +46,7 @@ export default function Assistant() {
                 </span>
               </span>
             </li>
-            <li className="gup" style={{ "--i": "1", display: "flex", gap: "14px", alignItems: "flex-start" }}>
+            <li className="gup" style={{ "--x": "-90px", "--y": "110px", "--r": "5deg", "--i": "1", display: "flex", gap: "14px", alignItems: "flex-start" }}>
               <span className="gl ico" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 19V10M12 19V5M19 19v-6" />
@@ -61,7 +61,7 @@ export default function Assistant() {
                 </span>
               </span>
             </li>
-            <li className="gup" style={{ "--i": "2", display: "flex", gap: "14px", alignItems: "flex-start" }}>
+            <li className="gup" style={{ "--x": "-150px", "--y": "90px", "--r": "-4deg", "--i": "2", display: "flex", gap: "14px", alignItems: "flex-start" }}>
               <span className="gl ico" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="5" y="11" width="14" height="9" rx="2" />

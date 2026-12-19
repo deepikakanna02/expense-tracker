@@ -18,7 +18,7 @@ export default function Goals({ cta }: { cta: string }) {
         </p>
       </div>
       <div style={{ marginTop: "56px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "16px", alignItems: "stretch" }}>
-        <div className="gl gup" style={{ "--i": "0", borderRadius: "30px", padding: "26px 28px 20px" }}>
+        <div className="gl gup" style={{ "--x": "-140px", "--y": "110px", "--r": "-5deg", "--i": "0", borderRadius: "30px", padding: "26px 28px 20px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "12px" }}>
             <div>
               <p style={{ margin: "0", fontSize: "13px", color: "rgba(255,255,255,.7)" }}>
@@ -138,7 +138,7 @@ export default function Goals({ cta }: { cta: string }) {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
           <ul style={{ margin: "0", padding: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
-            <li className="gl gup" style={{ "--i": "0", listStyle: "none", borderRadius: "24px", padding: "16px 18px", display: "flex", alignItems: "center", gap: "16px" }}>
+            <li className="gl gup" style={{ "--x": "140px", "--y": "60px", "--r": "7deg", "--i": "0", listStyle: "none", borderRadius: "24px", padding: "16px 18px", display: "flex", alignItems: "center", gap: "16px" }}>
               <svg viewBox="0 0 76 76" aria-hidden="true" style={{ width: "76px", height: "76px", flex: "none" }}>
                 <circle cx="38" cy="38" r="30" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="7" />
                 <circle className="ring" cx="38" cy="38" r="30" fill="none" stroke="#f3b6c4" strokeWidth="7" strokeLinecap="round" transform="rotate(-90 38 38)" style={{ "--p": "0.690" }} />
@@ -166,7 +166,7 @@ export default function Goals({ cta }: { cta: string }) {
                 </p>
               </div>
             </li>
-            <li className="gl gup" style={{ "--i": "1", listStyle: "none", borderRadius: "24px", padding: "16px 18px", display: "flex", alignItems: "center", gap: "16px" }}>
+            <li className="gl gup" style={{ "--x": "90px", "--y": "130px", "--r": "-6deg", "--i": "1", listStyle: "none", borderRadius: "24px", padding: "16px 18px", display: "flex", alignItems: "center", gap: "16px" }}>
               <svg viewBox="0 0 76 76" aria-hidden="true" style={{ width: "76px", height: "76px", flex: "none" }}>
                 <circle cx="38" cy="38" r="30" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="7" />
                 <circle className="ring" cx="38" cy="38" r="30" fill="none" stroke="#e9d6a8" strokeWidth="7" strokeLinecap="round" transform="rotate(-90 38 38)" style={{ "--p": "0.420" }} />
@@ -194,7 +194,7 @@ export default function Goals({ cta }: { cta: string }) {
                 </p>
               </div>
             </li>
-            <li className="gl gup" style={{ "--i": "2", listStyle: "none", borderRadius: "24px", padding: "16px 18px", display: "flex", alignItems: "center", gap: "16px" }}>
+            <li className="gl gup" style={{ "--x": "150px", "--y": "100px", "--r": "5deg", "--i": "2", listStyle: "none", borderRadius: "24px", padding: "16px 18px", display: "flex", alignItems: "center", gap: "16px" }}>
               <svg viewBox="0 0 76 76" aria-hidden="true" style={{ width: "76px", height: "76px", flex: "none" }}>
                 <circle cx="38" cy="38" r="30" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="7" />
                 <circle className="ring" cx="38" cy="38" r="30" fill="none" stroke="#c9768b" strokeWidth="7" strokeLinecap="round" transform="rotate(-90 38 38)" style={{ "--p": "0.810" }} />
@@ -223,7 +223,7 @@ export default function Goals({ cta }: { cta: string }) {
               </div>
             </li>
           </ul>
-          <div className="gup nudge" style={{ "--i": "3", borderRadius: "24px", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
+          <div className="gup nudge" style={{ "--x": "-60px", "--y": "150px", "--r": "-4deg", "--i": "3", borderRadius: "24px", padding: "18px 20px", display: "flex", gap: "14px", alignItems: "center" }}>
             <span className="av" aria-hidden="true" style={{ flex: "none" }} />
             <p style={{ margin: "0", flex: "1", fontSize: "14px", lineHeight: "1.5", color: "rgba(255,255,255,.88)" }}>
               <b style={{ fontWeight: "600", color: "#ffffff" }}>
