@@ -87,7 +87,10 @@ const COLUMN_MIGRATIONS: { table: string; column: string; ddl: string }[] = [
 ];
 
 const INDEXES = `
-CREATE INDEX IF NOT EXISTS idx_transactions_user_date ON transactions(user_id, date);
+-- Covering index: the dashboard and summary aggregates read type, amount and category straight from the index,
+-- without a table lookup per row (it replaces the older (user_id, date) index, which it also serves).
+DROP INDEX IF EXISTS idx_transactions_user_date;
+CREATE INDEX IF NOT EXISTS idx_transactions_user_date_cover ON transactions(user_id, date, type, amount, category_id);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_transactions_user_ref ON transactions(user_id, external_ref) WHERE external_ref IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_users_sms_token ON users(sms_token) WHERE sms_token IS NOT NULL;
 `;
