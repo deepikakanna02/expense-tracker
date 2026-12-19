@@ -71,7 +71,8 @@ Kosh is a full-stack personal finance app for India. It tracks spending, reads b
 - Sign-up and login with JWT sessions that expire after 7 days. You return to the page you were on, and only same-site paths are followed.
 - Scroll-animated landing page and a glass-style app ported from the approved Kosh designs. Works on phones, tablets and desktops.
 - **Landing-page motion follows the Emil Kowalski and Impeccable animation guidelines:** only `transform` and `opacity` animate, so the falling ₹500 notes run on the compositor (0 layouts a second while the scene plays, down from 29). Loops pause while their section is offscreen, the total counts up once when it is first seen, presses use `scale(.97)` with a strong ease-out, and hover effects apply only to mouse and trackpad devices. With reduced motion turned on, things fade in instead of moving, and the notes rest on the pile.
-- The ₹500 note is drawn from scratch after the real note's layout: an engraved portrait, a windowed thread, a green ₹500 and all-zero specimen number panels. No photograph is used. Its source is [`docs/design/note-500.html`](docs/design/note-500.html).
+- The falling notes use the specimen image of the ₹500 note (number panels `0AA 000000`), supplied by the project owner and shown small, as decoration.
+- **Smooth in the app too:** content cards no longer blur what's behind them, and the sidebar and assistant no longer use an SVG refraction filter. Both were recomputed on every scrolled frame. Scrolling the dashboard went from about 24 fps (42ms a frame) to a steady 60 fps (16.8ms), and Transactions and FIRE improved the same way. Presses, the period switch, tooltips and dialogs use a strong ease-out with nothing that bounces, and hover highlights apply only to mouse and trackpad devices.
 - Charts have text descriptions for screen readers. Focus is visible and dialogs keep keyboard focus. Motion and transparency are reduced when your system asks for it.
 
 <p>
