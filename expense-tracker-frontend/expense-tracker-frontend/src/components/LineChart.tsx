@@ -96,15 +96,15 @@ export default function LineChart({ xs, series, band, target, marker, height = 2
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
         {yTicks.map((t) => (
           <g key={t}>
-            <line x1={PAD.l} x2={W - PAD.r} y1={y(t)} y2={y(t)} stroke="rgba(24,24,27,.07)" />
-            <text x={PAD.l - 8} y={y(t) + 3.5} textAnchor="end" fontSize="11.5" fill="#52524d">
+            <line x1={PAD.l} x2={W - PAD.r} y1={y(t)} y2={y(t)} style={{ stroke: 'var(--k-chart-grid)' }} />
+            <text x={PAD.l - 8} y={y(t) + 3.5} textAnchor="end" fontSize="11.5" style={{ fill: 'var(--k-muted)' }}>
               {(formatYAxis ?? formatY)(t)}
             </text>
           </g>
         ))}
-        <line x1={PAD.l} x2={W - PAD.r} y1={H - PAD.b} y2={H - PAD.b} stroke="rgba(24,24,27,.14)" />
+        <line x1={PAD.l} x2={W - PAD.r} y1={H - PAD.b} y2={H - PAD.b} style={{ stroke: 'var(--k-chart-axis)' }} />
         {xTicks.map((t) => (
-          <text key={t} x={x(t)} y={H - 8} textAnchor="middle" fontSize="11.5" fill="#52524d">
+          <text key={t} x={x(t)} y={H - 8} textAnchor="middle" fontSize="11.5" style={{ fill: 'var(--k-muted)' }}>
             {formatX(t)}
           </text>
         ))}
@@ -115,22 +115,22 @@ export default function LineChart({ xs, series, band, target, marker, height = 2
               .reverse()
               .map(([i, v]) => `L${x(xs[i]).toFixed(1)} ${y(v).toFixed(1)}`)
               .join(' ')} Z`}
-            fill={band.color}
+            style={{ fill: band.color }}
             stroke="none"
           />
         )}
         {target && (
           <g>
-            <line x1={PAD.l} x2={W - PAD.r} y1={y(target.value)} y2={y(target.value)} stroke={target.color} strokeWidth="1.5" strokeDasharray="4 4" />
-            <text x={W - PAD.r} y={y(target.value) - 6} textAnchor="end" fontSize="11.5" fontWeight="600" fill={target.color}>
+            <line x1={PAD.l} x2={W - PAD.r} y1={y(target.value)} y2={y(target.value)} style={{ stroke: target.color }} strokeWidth="1.5" strokeDasharray="4 4" />
+            <text x={W - PAD.r} y={y(target.value) - 6} textAnchor="end" fontSize="11.5" fontWeight="600" style={{ fill: target.color }}>
               {target.label}
             </text>
           </g>
         )}
         {marker && (
           <g>
-            <line x1={x(marker.x)} x2={x(marker.x)} y1={PAD.t} y2={H - PAD.b} stroke="rgba(24,24,27,.25)" />
-            <text x={x(marker.x) + 6} y={PAD.t + 10} fontSize="11.5" fontWeight="600" fill="#3f3f3b">
+            <line x1={x(marker.x)} x2={x(marker.x)} y1={PAD.t} y2={H - PAD.b} style={{ stroke: 'var(--k-chart-mark)' }} />
+            <text x={x(marker.x) + 6} y={PAD.t + 10} fontSize="11.5" fontWeight="600" style={{ fill: 'var(--k-ink-3)' }}>
               {marker.label}
             </text>
           </g>
@@ -140,18 +140,18 @@ export default function LineChart({ xs, series, band, target, marker, height = 2
             {s.area && (
               <path
                 d={`${path(s.values)} L${x(xs[xs.length - 1])} ${H - PAD.b} L${x(xs[0])} ${H - PAD.b} Z`}
-                fill={s.color}
+                style={{ fill: s.color }}
                 opacity={0.08}
               />
             )}
-            <path d={path(s.values)} fill="none" stroke={s.color} strokeWidth={s.width ?? 2} strokeDasharray={s.dashed ? '5 4' : undefined} strokeLinejoin="round" strokeLinecap="round" />
+            <path d={path(s.values)} fill="none" style={{ stroke: s.color }} strokeWidth={s.width ?? 2} strokeDasharray={s.dashed ? '5 4' : undefined} strokeLinejoin="round" strokeLinecap="round" />
           </g>
         ))}
         {hover !== null && (
           <g pointerEvents="none">
-            <line x1={hx} x2={hx} y1={PAD.t} y2={H - PAD.b} stroke="rgba(24,24,27,.3)" />
+            <line x1={hx} x2={hx} y1={PAD.t} y2={H - PAD.b} style={{ stroke: 'var(--k-chart-hair)' }} />
             {series.map((s) =>
-              s.values[hover] !== null ? <circle key={s.key} cx={hx} cy={y(s.values[hover]!)} r="4" fill={s.color} stroke="#fff" strokeWidth="2" /> : null,
+              s.values[hover] !== null ? <circle key={s.key} cx={hx} cy={y(s.values[hover]!)} r="4" style={{ fill: s.color, stroke: 'var(--k-chart-ring)' }} strokeWidth="2" /> : null,
             )}
           </g>
         )}

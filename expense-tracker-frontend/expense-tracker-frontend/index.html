@@ -12,6 +12,14 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Apply the saved theme (or the device's) before the first paint, so the app never flashes light in dark mode.
+      try {
+        var t = localStorage.getItem('kosh-theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <title>Kosh · Every rupee, explained</title>
   </head>
   <body>

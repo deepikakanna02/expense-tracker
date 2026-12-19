@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { firstName, initials, useAuth } from '../lib/auth';
-import { ChartIcon, FlagIcon, HomeIcon, ListIcon, LogoutIcon, MessageIcon, TagIcon } from './Icons';
+import { ChartIcon, FlagIcon, HomeIcon, ListIcon, LogoutIcon, MessageIcon, MonitorIcon, MoonIcon, SunIcon, TagIcon } from './Icons';
+import { useTheme, type ThemePref } from '../lib/theme';
 import Modal from './Modal';
 
 const NAV = [
@@ -9,6 +10,11 @@ const NAV = [
   { to: '/app/transactions', label: 'Transactions', icon: ListIcon },
   { to: '/app/categories', label: 'Categories', icon: TagIcon },
   { to: '/app/import', label: 'SMS import', icon: MessageIcon },
+];
+const THEMES: { value: ThemePref; label: string; icon: typeof SunIcon }[] = [
+  { value: 'light', label: 'Light', icon: SunIcon },
+  { value: 'dark', label: 'Dark', icon: MoonIcon },
+  { value: 'system', label: 'Same as device', icon: MonitorIcon },
 ];
 const PLAN = [
   { to: '/app/fire', label: 'FIRE plan', icon: FlagIcon },
@@ -31,6 +37,7 @@ export default function AppShell() {
   const navigate = useNavigate();
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState('');
+  const [theme, setTheme] = useTheme();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -84,6 +91,13 @@ export default function AppShell() {
             </NavLink>
           ))}
         </nav>
+        <div className="k-theme" role="radiogroup" aria-label="Theme">
+          {THEMES.map(({ value, label, icon: Icon }) => (
+            <button key={value} type="button" role="radio" aria-checked={theme === value} aria-label={label} title={label} onClick={() => setTheme(value)}>
+              <Icon />
+            </button>
+          ))}
+        </div>
         <div className="k-me">
           <span aria-hidden="true" className="k-avatar">
             {initials(user)}

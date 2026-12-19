@@ -1,0 +1,305 @@
+/* Dark theme for the app (inside .k-app). The landing and sign-in pages are already dark and stay as they are.
+   <html data-theme="dark"> is set before first paint by the script in index.html, and by the theme switch (lib/theme.ts). */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root[data-theme='dark'] body {
+  background: #120a0d;
+}
+
+[data-theme='dark'] .k-app {
+  --k-bg: #120a0d;
+  --k-ink: #f4eef0;
+  --k-ink-2: #e6dde0;
+  --k-ink-3: #cdc1c5;
+  --k-muted: #a99da1;
+  --k-faint: #8d8185;
+  --k-faint-2: #6f6468;
+  --k-line: rgba(255, 236, 241, 0.08);
+  --k-line-2: rgba(255, 236, 241, 0.14);
+  /* The accent turns from deep maroon into rose so it reads on dark surfaces */
+  --k-maroon: #f0a7b7;
+  --k-maroon-2: #c9798d;
+  --k-rose: #8f4a5c;
+  --k-rose-2: #a85d70;
+  --k-blush: #3c1923;
+  --k-good: #74d39b;
+  --k-bad: #f6a27f;
+  --k-up: #74d39b;
+  --k-down: #ff8f85;
+  --k-gold: #dcb76d;
+  --k-c1: #f0a7b7;
+  --k-c2: #a85d70;
+  --k-c-gold: #dcb76d;
+  --k-split-1: #f3b6c4;
+  --k-split-2: #d98a9e;
+  --k-split-3: #b0607a;
+  --k-split-4: #84405a;
+  --k-split-5: #55263a;
+  --k-chart-grid: rgba(255, 255, 255, 0.07);
+  --k-chart-axis: rgba(255, 255, 255, 0.16);
+  --k-chart-mark: rgba(255, 255, 255, 0.28);
+  --k-chart-hair: rgba(255, 255, 255, 0.34);
+  --k-chart-ring: #1e1216;
+
+  background: radial-gradient(55% 45% at 6% 0%, #2c0c17 0%, rgba(44, 12, 23, 0) 72%),
+    radial-gradient(50% 40% at 98% 4%, #26101a 0%, rgba(38, 16, 26, 0) 72%),
+    radial-gradient(70% 55% at 60% 106%, #1d1014 0%, rgba(29, 16, 20, 0) 72%),
+    radial-gradient(45% 45% at 0% 98%, #1f0d13 0%, rgba(31, 13, 19, 0) 72%), var(--k-bg);
+}
+
+/* ---------- Surfaces ---------- */
+
+[data-theme='dark'] .k-app .k-glass {
+  background: rgba(40, 23, 29, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.02), 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 10px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme='dark'] .k-app .k-glass::before {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.03) 38%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.08));
+}
+
+[data-theme='dark'] .k-app .k-mat {
+  background: rgba(31, 18, 23, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .k-app .k-aside {
+  background: rgba(31, 18, 23, 0.7);
+}
+
+[data-theme='dark'] .k-app .k-tip {
+  background: rgba(38, 22, 28, 0.94);
+}
+
+[data-theme='dark'] .k-app .k-tip .k-tip-total {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .k-app .k-modal-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .k-app .k-modal {
+  background: rgba(32, 19, 24, 0.97);
+}
+
+/* ---------- Sidebar ---------- */
+
+[data-theme='dark'] .k-app .k-brand-mark {
+  background: #7a1d35;
+}
+
+[data-theme='dark'] .k-app .k-search {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--k-muted);
+}
+
+[data-theme='dark'] .k-app .k-kbd {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--k-muted);
+}
+
+[data-theme='dark'] .k-app .k-nav a.active {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .k-app .k-theme {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .k-app .k-theme button[aria-checked='true'] {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme='dark'] .k-app .k-search:hover {
+    background: rgba(255, 255, 255, 0.09);
+  }
+  [data-theme='dark'] .k-app .k-nav a:hover,
+  [data-theme='dark'] .k-app .k-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+}
+
+/* ---------- Text ---------- */
+
+[data-theme='dark'] .k-app .k-eyebrow {
+  color: var(--k-muted);
+}
+
+[data-theme='dark'] .k-app .k-answer {
+  color: var(--k-ink-2);
+}
+
+/* ---------- Controls ---------- */
+
+[data-theme='dark'] .k-app .k-seg-lens {
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+}
+
+/* Primary actions turn rose with dark text: a maroon button would sink into the dark page */
+[data-theme='dark'] .k-app :is(.k-btn-primary, .k-send) {
+  background: #f0a7b7;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: #2a0811;
+}
+
+[data-theme='dark'] .k-app .k-bubble-q {
+  background: #6e1a31;
+  color: #fff;
+}
+
+[data-theme='dark'] .k-app :is(.k-btn-ghost, .k-chip) {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  color: var(--k-ink);
+}
+
+[data-theme='dark'] .k-app .k-btn-danger {
+  box-shadow: 0 0 0 1px rgba(255, 143, 133, 0.32);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme='dark'] .k-app .k-btn-primary:hover:not(:disabled) {
+    background: #f6c0cc;
+    color: #2a0811;
+  }
+  [data-theme='dark'] .k-app .k-btn-ghost:hover:not(:disabled),
+  [data-theme='dark'] .k-app .k-chip:hover {
+    background: rgba(255, 255, 255, 0.11);
+  }
+  [data-theme='dark'] .k-app .k-btn-danger:hover:not(:disabled) {
+    background: rgba(255, 143, 133, 0.1);
+  }
+  [data-theme='dark'] .k-app .k-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+[data-theme='dark'] .k-app .k-input {
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dark'] .k-app .k-input::placeholder {
+  color: var(--k-faint);
+}
+
+[data-theme='dark'] .k-app .k-input:focus {
+  box-shadow: inset 0 0 0 1.5px var(--k-maroon);
+}
+
+[data-theme='dark'] .k-app .k-ask-input {
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 0 1px rgba(255, 255, 255, 0.1), 0 4px 14px -6px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .k-app .k-type-toggle {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .k-app .k-type-toggle button[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Data ---------- */
+
+[data-theme='dark'] .k-app .k-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .k-app .k-facts {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+[data-theme='dark'] .k-app .k-facts p {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .k-app .k-table td,
+[data-theme='dark'] .k-app .k-table tbody th {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .k-app .k-table thead th {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .k-app .k-cf-plot {
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.07)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.07)) 0 33.3% / 100% 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.07)) 0 66.6% / 100% 1px no-repeat;
+}
+
+/* Category badges keep their hue: a tint of the badge colour behind a lighter version of it */
+[data-theme='dark'] .k-app .k-badge {
+  background: color-mix(in srgb, var(--f) 30%, #1e1216);
+  color: color-mix(in srgb, var(--f) 40%, #fff);
+}
+
+/* ---------- Alerts and pills ---------- */
+
+[data-theme='dark'] .k-app .k-alert-error {
+  background: rgba(255, 143, 133, 0.1);
+  color: #ffcbc4;
+  box-shadow: inset 0 0 0 1px rgba(255, 143, 133, 0.26);
+}
+
+[data-theme='dark'] .k-app .k-alert-ok {
+  background: rgba(116, 211, 155, 0.1);
+  color: #bdf0d0;
+  box-shadow: inset 0 0 0 1px rgba(116, 211, 155, 0.24);
+}
+
+[data-theme='dark'] .k-app .k-alert-info {
+  background: rgba(240, 167, 183, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(240, 167, 183, 0.18);
+}
+
+[data-theme='dark'] .k-app .k-pill {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .k-app .k-pill-up {
+  background: rgba(116, 211, 155, 0.14);
+}
+
+[data-theme='dark'] .k-app .k-pill-down {
+  background: rgba(255, 143, 133, 0.14);
+}
+
+[data-theme='dark'] .k-app .k-pill-gold {
+  background: rgba(220, 183, 109, 0.16);
+  color: #ead09a;
+}
+
+[data-theme='dark'] .k-app .k-pill-maroon {
+  background: rgba(240, 167, 183, 0.13);
+}
+
+/* ---------- Accessibility preferences ---------- */
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme='dark'] .k-app :is(.k-glass, .k-mat, .k-rf, .k-modal) {
+    background: #1e1216 !important;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-theme='dark'] .k-app :is(.k-glass, .k-mat) {
+    background: #140b0e !important;
+    box-shadow: 0 0 0 1px #9a8e92 !important;
+  }
+}

@@ -50,7 +50,7 @@ export default function TxTable({ rows, compact, onEdit, onDelete }: Props) {
               <tr key={t.id}>
                 <th scope="row">
                   <span className="k-merchant">
-                    <span aria-hidden="true" className="k-badge" style={{ background: bg, color: fg }}>
+                    <span aria-hidden="true" className="k-badge" style={{ '--b': bg, '--f': fg }}>
                       {name.charAt(0).toUpperCase()}
                     </span>
                     {name}
@@ -59,7 +59,7 @@ export default function TxTable({ rows, compact, onEdit, onDelete }: Props) {
                 <td>{t.type === 'income' && !t.category_name ? 'Income' : (t.category_name ?? 'Uncategorised')}</td>
                 <td style={{ whiteSpace: 'nowrap' }}>{shortDate(t.date)}</td>
                 {!compact && <td>{t.source === 'sms' ? <span className="k-pill k-pill-maroon">SMS</span> : <span className="k-pill">Manual</span>}</td>}
-                <td className="k-num" style={{ color: t.type === 'income' ? '#166534' : undefined }}>
+                <td className="k-num" style={{ color: t.type === 'income' ? 'var(--k-up)' : undefined }}>
                   {t.type === 'income' ? '+' : '−'}
                   {inr2(t.amount).replace('.00', '')}
                 </td>

@@ -203,7 +203,7 @@ export default function FirePlanner() {
           <h3 className="k-h2" style={{ fontSize: 19, margin: '24px 0 4px' }}>
             Assumptions
           </h3>
-          <p style={{ margin: '0 0 14px', fontSize: 12.5, color: '#52524d', lineHeight: 1.5 }}>
+          <p style={{ margin: '0 0 14px', fontSize: 12.5, color: 'var(--k-muted)', lineHeight: 1.5 }}>
             Long-run averages, not predictions. The defaults are conservative for India: equity near the Nifty 50's long-term average, inflation at 6%.
           </p>
           <div className="k-grid-form" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))' }}>
@@ -280,7 +280,7 @@ export default function FirePlanner() {
                     <p className="k-kpi-note">Survives most bad stretches, including a crash just before you retire</p>
                   </div>
                 </div>
-                <p style={{ margin: '14px 0 0', fontSize: 13, lineHeight: 1.55, color: '#3f3f3b' }}>
+                <p style={{ margin: '14px 0 0', fontSize: 13, lineHeight: 1.55, color: 'var(--k-ink-3)' }}>
                   Start with <strong>{inr(chosenMonthly)}</strong> a month and raise it by {inputs.stepUp}% every year
                   {view.rows.length > 0 && <> (about {inr(view.rows[view.rows.length - 1].monthlyInvestment)} a month in your final year)</>}. You'd put in{' '}
                   {inrShort(view.totalInvested)} in total; growth does the rest.
@@ -311,7 +311,7 @@ export default function FirePlanner() {
                   </h2>
                   <span className="k-legend" aria-hidden="true">
                     <span>
-                      <span className="k-dot" style={{ background: '#4a0f1f' }} />
+                      <span className="k-dot" style={{ background: 'var(--k-c1)' }} />
                       Average returns
                     </span>
                     <span>
@@ -327,7 +327,7 @@ export default function FirePlanner() {
                     {
                       key: 'steady',
                       label: 'Average returns',
-                      color: '#4a0f1f',
+                      color: 'var(--k-c1)',
                       width: 2.5,
                       values: (() => {
                         const acc = accumulate(deferred, chosenMonthly);
@@ -342,9 +342,9 @@ export default function FirePlanner() {
                         return vals;
                       })(),
                     },
-                    { key: 'median', label: 'Middle market', color: '#b06474', dashed: true, values: view.mc.bands.map((b) => b.p50) },
+                    { key: 'median', label: 'Middle market', color: 'var(--k-c2)', dashed: true, values: view.mc.bands.map((b) => b.p50) },
                   ]}
-                  target={{ value: t.fireNumber, label: `FIRE number ${inrShort(t.fireNumber)}`, color: '#a07a30' }}
+                  target={{ value: t.fireNumber, label: `FIRE number ${inrShort(t.fireNumber)}`, color: 'var(--k-c-gold)' }}
                   marker={{ x: deferred.retirementAge, label: `Retire at ${deferred.retirementAge}` }}
                   formatX={(a) => String(a)}
                   formatY={inrShort}
@@ -371,7 +371,7 @@ export default function FirePlanner() {
                     );
                   }}
                 />
-                <p style={{ margin: '10px 0 0', fontSize: 12.5, color: '#52524d', lineHeight: 1.5 }}>
+                <p style={{ margin: '10px 0 0', fontSize: 12.5, color: 'var(--k-muted)', lineHeight: 1.5 }}>
                   With this plan your money lasts to {inputs.lifeExpectancy} in <strong>{pct(view.mc.successRate, 0)}</strong> of 1,000 simulated markets
                   {view.mc.medianDepletionAge && view.mc.successRate < 1 && <>; when it doesn't, it typically runs out around {view.mc.medianDepletionAge}</>}. The shaded band is
                   where 8 in 10 of those markets ended up.
@@ -416,7 +416,7 @@ export default function FirePlanner() {
                           <th scope="row">{r.age}</th>
                           <td className="k-num">{inr(r.monthlyInvestment)}</td>
                           <td className="k-num">
-                            {inr(r.equityMonthly)} <span style={{ color: '#8a8a84', fontSize: 12 }}>{Math.round(r.equityPct)}%</span>
+                            {inr(r.equityMonthly)} <span style={{ color: 'var(--k-faint)', fontSize: 12 }}>{Math.round(r.equityPct)}%</span>
                           </td>
                           <td className="k-num">{inr(r.debtMonthly)}</td>
                           <td className="k-num">{r.expectedReturn.toFixed(1)}%</td>
@@ -445,7 +445,7 @@ export default function FirePlanner() {
                   <h2 id="where-h" className="k-h2" style={{ marginBottom: 6 }}>
                     Where this year's money could go
                   </h2>
-                  <p style={{ margin: '0 0 16px', fontSize: 12.5, color: '#52524d', lineHeight: 1.5 }}>
+                  <p style={{ margin: '0 0 16px', fontSize: 12.5, color: 'var(--k-muted)', lineHeight: 1.5 }}>
                     An example split of {inr(firstYear?.monthlyInvestment ?? 0)} a month. Educational, not a recommendation of specific funds.
                   </p>
                   <ul className="k-bars">
@@ -458,7 +458,7 @@ export default function FirePlanner() {
                         <div className="k-track" aria-hidden="true">
                           <div style={{ width: `${(b.monthly / (firstYear?.monthlyInvestment || 1)) * 100}%` }} />
                         </div>
-                        <small style={{ color: '#52524d', fontSize: 12 }}>{b.note}</small>
+                        <small style={{ color: 'var(--k-muted)', fontSize: 12 }}>{b.note}</small>
                       </li>
                     ))}
                   </ul>
@@ -468,7 +468,7 @@ export default function FirePlanner() {
                   <h2 id="first-h" className="k-h2" style={{ marginBottom: 12 }}>
                     Before you start
                   </h2>
-                  <ol style={{ margin: 0, paddingLeft: 18, lineHeight: 1.6, fontSize: 13.5, color: '#27272a', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <ol style={{ margin: 0, paddingLeft: 18, lineHeight: 1.6, fontSize: 13.5, color: 'var(--k-ink-2)', display: 'flex', flexDirection: 'column', gap: 8 }}>
                     <li>
                       Keep an emergency fund of about <strong>{inr(inputs.monthlyExpense * 6)}</strong> (6 months of spending) in a savings account or liquid fund.
                     </li>
@@ -483,7 +483,7 @@ export default function FirePlanner() {
                 <h2 id="why-h" className="k-h2" style={{ marginBottom: 10 }}>
                   Can anyone predict the market for 20 years?
                 </h2>
-                <div style={{ fontSize: 13.5, lineHeight: 1.65, color: '#27272a', display: 'grid', gap: 10, maxWidth: 760 }}>
+                <div style={{ fontSize: 13.5, lineHeight: 1.65, color: 'var(--k-ink-2)', display: 'grid', gap: 10, maxWidth: 760 }}>
                   <p style={{ margin: 0 }}>
                     No. Nobody can say what the Nifty will do next year, let alone over 20. A fixed yearly return is a useful planning tool, but real returns
                     swing: Indian equities have had years of +70% and −50%. What matters most is the <em>order</em> of those years. A crash just before or
