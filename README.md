@@ -107,7 +107,7 @@ Measured, with the method and caveats in [docs/NOTES.md](docs/NOTES.md):
 - **Dashboard API:** a covering index on `transactions(user_id, date, type, amount, category_id)` doubled throughput at 10,000 transactions, from 135 to 284 requests a second (median 359 → 172 ms, zero errors at 50 connections).
 - **Scrolling:** 60 fps with no dropped frames on the dashboard, Transactions and FIRE pages, up from about 24–29 fps.
 - **Landing page:** the falling-notes scene causes no layout work while it plays (it was 29 layouts a second), and main-thread work dropped 78%.
-- **Lighthouse (live, mobile):** Best Practices 100, Accessibility 96 on the landing page and 100 on login, zero layout shift.
+- **Lighthouse (live landing page, mobile, median of 5 runs):** performance **98** (it was 83), largest paint 2.3 s (was 4.1 s), and Accessibility, Best Practices and SEO all **100**, with zero layout shift. Fonts are self-hosted with the hero faces preloaded, images are WebP (319 → 102 KB), and the landing page is no longer a separately loaded chunk.
 
 ## Architecture
 
