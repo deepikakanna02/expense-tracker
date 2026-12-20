@@ -8,9 +8,11 @@ import Dashboard from './pages/Dashboard';
 import Transactions from './pages/Transactions';
 import Categories from './pages/Categories';
 import NotFound from './pages/NotFound';
+// The landing page is bundled with the app shell, not lazy-loaded: it is the first page most visitors see,
+// and loading it as a separate chunk made the first paint wait for a second download.
+import Intro from './pages/intro/IntroPage';
 
 // Heavier pages load on demand.
-const Intro = lazy(() => import('./pages/intro/IntroPage'));
 const FirePlanner = lazy(() => import('./pages/FirePlanner'));
 const Markets = lazy(() => import('./pages/Markets'));
 const SmsImport = lazy(() => import('./pages/SmsImport'));

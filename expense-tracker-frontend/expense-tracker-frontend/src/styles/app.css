@@ -1301,7 +1301,7 @@ textarea.k-input {
   min-height: 100vh;
   padding: 12px;
   display: flex;
-  background: #0d0205 url('/kosh/texture.png') 0 0 / 512px 512px repeat;
+  background: #0d0205 url('/kosh/texture.webp') 0 0 / 512px 512px repeat;
   color: #f7f7f5;
 }
 
@@ -1323,7 +1323,7 @@ textarea.k-input {
   z-index: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: url('/kosh/texture.png') 0 0 / 512px 512px repeat;
+  background: url('/kosh/texture.webp') 0 0 / 512px 512px repeat;
   opacity: 0.6;
 }
 
