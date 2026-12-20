@@ -2,7 +2,7 @@
 
 December 2026. Kosh grew from a basic expense tracker into a full personal finance app for India:
 a FIRE planner, bank SMS import, an assistant, Indian market data, hosting, and a redesigned web
-app with light and dark themes. Fifteen pull requests, each tested in CI before it was merged.
+app with light and dark themes. Seventeen pull requests, each tested in CI before it was merged.
 Every number here was measured; how and where is in [What these numbers are not](#what-these-numbers-are-not).
 
 Live: [kosh-finance-nine.vercel.app](https://kosh-finance-nine.vercel.app) (frontend on Vercel,
@@ -135,6 +135,23 @@ PLAN` showed every aggregate finding rows through the index and then fetching ea
 table to read its type and amount. With those columns in the index, the sums are answered from the
 index alone. A test checks the query plan uses the covering index, and it fails on the old schema.
 
+## 11. Landing page load speed (PR #16)
+
+**What:**
+- the fonts are served from the site itself (WOFF2 subsets, hero faces preloaded) instead of a
+  render-blocking Google Fonts stylesheet on another origin;
+- the background texture and the ₹500 note are WebP: 193 → 54 KB and 126 → 48 KB;
+- the landing page is bundled with the app shell instead of lazy-loaded, so the first paint no
+  longer waits for a second download;
+- the ₹84,000 counter stopped using a prohibited `aria-label` on a paragraph, and the site got a
+  `robots.txt`.
+
+**Why:** Lighthouse scored the landing page 83 for performance, with the largest paint at 4.1 s on
+a simulated mid-range phone on slow 4G. Its report named the font stylesheet (about 0.66 s of
+render blocking) and the image sizes. The texture is white with a faint alpha pattern, so its alpha
+channel was compressed lossily and the error measured: 0.84 out of 255 on average, which cannot be
+seen at the opacity it is drawn with.
+
 ## Numbers (all measured)
 
 | What | Before | After |
@@ -152,7 +169,10 @@ index alone. A test checks the query plan uses the covering index, and it fails 
 | Landing cash scene: layouts while playing | 29 a second | **0** |
 | Landing cash scene: main-thread work | 134 ms per second | 29 ms per second (−78%) |
 | Landing assistant/goals slides, frames over 25 ms in 3 s | 28 | 0 |
-| Lighthouse, live site (mobile) | | Best Practices 100, Accessibility 96 (landing) and 100 (login), layout shift 0, blocking time 20 ms |
+| Lighthouse performance, live landing page (mobile, median of 5) | 83, largest paint 4.1 s | **98** (97–99), largest paint 2.3 s |
+| Lighthouse performance, live login page (median of 5) | 87 | 98 |
+| Lighthouse accessibility / best practices / SEO, live landing page | 96 / 100 / 91 | **100 / 100 / 100** |
+| Landing page images | 319 KB | 102 KB |
 | Dark theme contrast | | all text ≥ 4.5:1 (WCAG AA), chart bars 3.9:1 |
 | FIRE: average plan survives | | 37% of 1,000 simulated markets, so the 85% plan is shown too |
 
@@ -178,14 +198,16 @@ Every number below is in the table above.
 - Profiled the UI with Chrome traces: compositor-only animation and removing per-frame blurs took
   scrolling from **~24 fps to a steady 60 fps (0 dropped frames)** and cut landing-page main-thread
   work by **78%**.
-- Added **light and dark themes** with no flash on load, all text at **WCAG AA contrast**;
-  Lighthouse **Best Practices 100, Accessibility 96–100, zero layout shift**.
+- Took the landing page's **Lighthouse performance score from 83 to 98** on mobile (largest paint
+  4.1 → 2.3 s) by self-hosting fonts, converting images to WebP (−68% image bytes) and removing a
+  lazy-load waterfall; **Accessibility, Best Practices and SEO all 100**.
+- Added **light and dark themes** with no flash on load and all text at **WCAG AA contrast**.
 
 Shorter version, for a one-line project entry:
 
 > Kosh: personal finance app for India (React, Node/Express, Postgres). 90 tests in CI; Monte Carlo
-> FIRE planner; bank SMS parser; covering index +110% dashboard throughput; 24 → 60 fps scrolling;
-> fixed an IDOR and purged leaked secrets. Live on Vercel + Render + Neon.
+> FIRE planner; bank SMS parser; covering index +110% dashboard throughput; Lighthouse 83 → 98,
+> 24 → 60 fps scrolling; fixed an IDOR and purged leaked secrets. Live on Vercel + Render + Neon.
 
 ## What these numbers are not
 
@@ -199,9 +221,10 @@ Shorter version, for a one-line project entry:
 - Scrolling and animation numbers come from headless Chromium with software rendering, on
   seeded demo data. A real phone with a GPU will differ, but the stutters removed came from work
   the browser no longer has to do at all.
-- Lighthouse simulates a mid-range phone on slow 4G. The landing page scores 83 for performance
-  (largest paint 4.1 s): its fonts and images load from the network, and that has not been
-  optimised yet.
+- Lighthouse simulates a mid-range phone on slow 4G from wherever it runs; these runs came from a
+  cloud container, through its network proxy, against the live Vercel site. The scores move by a
+  point or two between runs, which is why the median of five is reported (landing 97–99, login
+  98–99). Lighthouse checks one page load; it says nothing about the logged-in app pages.
 - The FIRE survival rates depend on the return and volatility assumptions you enter. The
   simulation shows how fragile a plan is, not what the market will do.
 - Coverage is backend only. Frontend tests cover the FIRE maths, formatting and the theme choice,
