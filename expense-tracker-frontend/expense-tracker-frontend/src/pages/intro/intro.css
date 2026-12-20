@@ -1,6 +1,6 @@
 /* Styles from docs/design/kosh-intro.html, scoped where they touched bare elements. */
-/* Images are embedded once here: a fine engraved-line texture tile and a $100 note photo. */
-:root{--tex:url("/kosh/texture.png");--note:url("/kosh/note.jpg")}
+/* Images are referenced once here: a fine engraved-line texture tile and the ₹500 note (both WebP). */
+:root{--tex:url("/kosh/texture.webp");--note:url("/kosh/note.webp")}
 
 .kosh-intro{background:#0d0205 var(--tex) 0 0/512px 512px repeat;overflow-x:clip}
 .ff{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Geist,Inter,system-ui,sans-serif}
