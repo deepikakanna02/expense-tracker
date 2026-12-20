@@ -1,0 +1,2 @@
+Playfair Display (Claus Eggers Sørensen) and Geist (Vercel) are licensed under the SIL Open Font License 1.1:
+https://openfontlicense.org. The files here are the unmodified latin and latin-ext subsets served by Google Fonts.

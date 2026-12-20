@@ -43,7 +43,11 @@ export default function CashScene() {
               accounted for.
             </span>
           </h2>
-          <p ref={ctr} className="d ctr" aria-label="₹84,000 counted this month" style={{ margin: "36px 0 0", fontSize: "clamp(64px, 8vw, 120px)", fontWeight: "700", lineHeight: "1", letterSpacing: "-0.02em" }} />
+          <p ref={ctr} className="d" style={{ margin: "36px 0 0", fontSize: "clamp(64px, 8vw, 120px)", fontWeight: "700", lineHeight: "1", letterSpacing: "-0.02em" }}>
+            {/* The visible total is drawn by CSS as it counts up; screen readers get the final figure once. */}
+            <span className="ctr" aria-hidden="true" />
+            <span className="k-sr">₹84,000 counted this month</span>
+          </p>
           <p style={{ margin: "14px 0 0", maxWidth: "380px", lineHeight: "1.6", color: "rgba(255,255,255,.78)" }}>
             Salary, stipend, refunds and cash in hand, added up as they arrive, so the number at the top is always the real one.
           </p>
