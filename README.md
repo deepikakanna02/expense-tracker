@@ -12,8 +12,6 @@ Kosh is a full-stack personal finance app for India. It tracks spending, reads b
 |---|---|
 | ![Dashboard, light theme](docs/screenshots/dashboard.webp) | ![Dashboard, dark theme](docs/screenshots/dashboard-dark.webp) |
 
-**Interview notes:** what was built, why, the measured numbers and CV points are in [docs/NOTES.md](docs/NOTES.md).
-
 ## Features
 
 ### Dashboard
@@ -103,7 +101,8 @@ The app screenshots use a demo account with sample data. Markets shows real dela
 
 ## Performance
 
-Measured, with the method and caveats in [docs/NOTES.md](docs/NOTES.md):
+Measured before and after each change. API figures come from a 4-vCPU cloud container on SQLite, scrolling from headless Chromium with demo data, and Lighthouse from a simulated mid-range phone. The free hosting is slower in absolute terms, so compare the before and after.
+
 - **Dashboard API:** a covering index on `transactions(user_id, date, type, amount, category_id)` doubled throughput at 10,000 transactions, from 135 to 284 requests a second (median 359 → 172 ms, zero errors at 50 connections).
 - **Scrolling:** 60 fps with no dropped frames on the dashboard, Transactions and FIRE pages, up from about 24–29 fps.
 - **Landing page:** the falling-notes scene causes no layout work while it plays (it was 29 layouts a second), and main-thread work dropped 78%.
